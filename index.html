@@ -10662,14 +10662,34 @@ async function kplayToggleActive(id){
 }
 
 async function kplayDelete(id){
-  if(!confirm('Excluir esta pergunta? A imagem também será removida.')) return;
+  const row = KPLAY_ROWS.find(r => r.id === id);
+  const imagem = row && row.imagem_url ? row.imagem_url : '';
+  const compartilhada = imagem && KPLAY_ROWS.some(r => r.id !== id && r.imagem_url === imagem);
+  const aviso = compartilhada
+    ? 'Excluir esta pergunta? A imagem é usada por outra cena e será mantida.'
+    : 'Excluir esta pergunta? A imagem também será removida.';
+  if(!confirm(aviso)) return;
+
   try {
     await kplayApi('delete', { id: id });
-    toast('Pergunta excluída.');
-    await kplayLoadList();
   } catch(e){
-    toast(e.message || 'Erro ao excluir.');
+    toast('Erro ao excluir a pergunta: ' + (e.message || 'desconhecido'));
+    return;
   }
+  toast('Pergunta excluída.');
+
+  if(imagem && !compartilhada){
+    try {
+      await deleteMedia(imagem);
+      toast('Imagem removida do armazenamento.');
+    } catch(e){
+      toast('Pergunta excluída, mas a imagem não pôde ser removida: ' + (e.message || 'desconhecido'));
+    }
+  } else if(imagem && compartilhada){
+    toast('Imagem mantida (usada por outra cena).');
+  }
+
+  await kplayLoadList();
 }
 
 function kplayOpenForm(id){
@@ -10728,31 +10748,18 @@ async function kplayHandleFile(input){
     input.value = '';
     return;
   }
-  const token = kplayGetToken();
-  if(!token){
+  if(!kplayGetToken()){
     kplaySetMsg('kplay-f-upload-msg', 'Faça login novamente.', 'err');
     kplayShowGate();
     return;
   }
   kplaySetMsg('kplay-f-upload-msg', 'Enviando imagem…', '');
   try {
-    const fd = new FormData();
-    fd.append('file', file);
-    const res = await fetch(KPLAY_FUNCTIONS_URL + '?action=upload', {
-      method: 'POST',
-      headers: { 'Authorization': 'Bearer ' + token },
-      body: fd
-    });
-    const data = await res.json().catch(() => ({}));
-    if(res.status === 401){
-      kplaySetToken('');
-      kplayShowGate();
-      throw new Error('Sessão expirada.');
-    }
-    if(!res.ok || !data.url) throw new Error(data.error || 'Falha no upload.');
-    document.getElementById('kplay-f-imagem').value = data.url;
+    const url = await uploadToR2(file, 'kplay');
+    if(!url) throw new Error('Falha no upload.');
+    document.getElementById('kplay-f-imagem').value = url;
     const preview = document.getElementById('kplay-f-preview');
-    preview.src = data.url;
+    preview.src = url;
     preview.style.opacity = '1';
     kplaySetMsg('kplay-f-upload-msg', 'Imagem enviada.', 'ok');
   } catch(e){
