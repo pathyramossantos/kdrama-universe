@@ -1076,10 +1076,11 @@ select.filter-select:focus{border-color:var(--gold-dim)}
   <div class="nav-logo" onclick="navigate('inicio')" title="Início">K<span>drama</span> 韓</div>
   <div class="nav-links" id="nav-menu">
     <a data-page="inicio" onclick="navigate('inicio')">Início</a>
-    <a data-page="doramas" onclick="navigate('doramas')">Doramas</a>
+    <a data-page="doramas" onclick="navigate('doramas')">Dramas &amp; Filmes</a>
     <a data-page="atores" onclick="navigate('atores')">Atores</a>
     <a data-page="direcao" onclick="navigate('direcao')" id="nav-direcao" style="display:none">Direção</a>
     <a data-page="blog" onclick="navigate('blog')">Blog</a>
+    <a href="quiz-doramas.html">Play Universe</a>
     <a onclick="abrirModalApoio()" style="cursor:pointer">💛 Apoie</a>
     <a data-page="config" onclick="navigate('config')" id="nav-config">Configurações</a>
     <a onclick="isOwner() ? fazerLogout() : abrirLoginAdmin()" id="nav-admin" style="cursor:pointer" title="Admin">🔑</a>
@@ -1121,7 +1122,7 @@ select.filter-select:focus{border-color:var(--gold-dim)}
         <!-- Doramas recentes -->
         <div class="home-carousel-block">
           <div class="home-section-header">
-            <div class="home-section-title">Doramas recentes</div>
+            <div class="home-section-title">Dramas &amp; Filmes recentes</div>
             <button class="carousel-nav-btn" onclick="navigate('doramas')">Ver tudo ↗</button>
           </div>
           <div class="home-carousel-wrap">
@@ -1144,32 +1145,6 @@ select.filter-select:focus{border-color:var(--gold-dim)}
           </div>
         </div>
 
-        <!-- Notícias -->
-        <div class="home-carousel-block">
-          <div class="home-section-header">
-            <div class="home-section-title">Notícias</div>
-            <button class="carousel-nav-btn" onclick="navigate('blog')">Ver tudo ↗</button>
-          </div>
-          <div class="home-carousel-wrap">
-            <button class="carousel-arrow carousel-arrow-left" onclick="carouselScroll('carousel-noticias',-1)">‹</button>
-            <div class="home-carousel" id="carousel-noticias"></div>
-            <button class="carousel-arrow carousel-arrow-right" onclick="carouselScroll('carousel-noticias',1)">›</button>
-          </div>
-        </div>
-
-        <!-- Posts livres -->
-        <div class="home-carousel-block">
-          <div class="home-section-header">
-            <div class="home-section-title">Posts</div>
-            <button class="carousel-nav-btn" onclick="navigate('blog')">Ver tudo ↗</button>
-          </div>
-          <div class="home-carousel-wrap">
-            <button class="carousel-arrow carousel-arrow-left" onclick="carouselScroll('carousel-posts',-1)">‹</button>
-            <div class="home-carousel" id="carousel-posts"></div>
-            <button class="carousel-arrow carousel-arrow-right" onclick="carouselScroll('carousel-posts',1)">›</button>
-          </div>
-        </div>
-
       </div>
     </div>
   </div>
@@ -1179,8 +1154,8 @@ select.filter-select:focus{border-color:var(--gold-dim)}
     <div class="doramas-header">
       <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:8px">
         <div>
-          <h2 class="page-heading">Doramas</h2>
-          <p class="page-sub">Sua coleção completa · <span id="stat-total-doramas" style="color:var(--gold);font-weight:600">—</span> séries catalogadas</p>
+          <h2 class="page-heading">Dramas &amp; Filmes</h2>
+          <p class="page-sub">Sua coleção completa · <span id="stat-total-doramas" style="color:var(--gold);font-weight:600">—</span> séries e filmes catalogados</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
           <button class="btn-new-drama" onclick="openNewDramaModal()">

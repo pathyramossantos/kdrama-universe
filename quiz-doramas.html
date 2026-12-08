@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz — Qual dorama combina com você? | KDrama Universe</title>
+<meta name="description" content="Responda 8 perguntas rápidas e descubra qual dorama coreano tem mais a ver com a sua personalidade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+KR:wght@300;400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0c;--bg2:#111116;--bg3:#18181f;--surface:#1e1e28;--surface2:#252532;
+  --border:rgba(201,168,76,.18);--gold:#c9a84c;--gold2:#e8c96a;
+  --gold-dim:rgba(201,168,76,.35);--gold-glow:rgba(201,168,76,.12);
+  --text:#e8e4dc;--text2:#a09880;--text3:#5a5648;
+  --red:#c94c4c;--teal:#4cc9a8;--radius:12px;--card-r:16px;
+  --transition:.3s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="light"]{
+  --bg:#f5f0e8;--bg2:#ede8dc;--bg3:#e4ddd0;--surface:#fff;--surface2:#f9f5ee;
+  --border:rgba(140,100,30,.2);--text:#1a1610;--text2:#6b5f48;--text3:#b0a080;
+  --gold-glow:rgba(201,168,76,.08);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;
+  background-image:radial-gradient(circle at 1px 1px,rgba(201,168,76,.04) 1px,transparent 0);
+  background-size:60px 60px}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none}
+::selection{background:var(--gold);color:#0a0a0c}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(16px,4vw,48px);height:64px;
+  background:linear-gradient(to bottom,rgba(10,10,12,.98),rgba(10,10,12,.7));
+  backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+[data-theme="light"] #nav{background:linear-gradient(to bottom,rgba(245,240,232,.98),rgba(245,240,232,.7))}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--gold);letter-spacing:.06em;white-space:nowrap;cursor:pointer}
+.nav-logo span{color:var(--text2);font-style:italic;font-size:.85em}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-link{padding:6px 14px;border-radius:20px;font-size:.8rem;font-weight:500;color:var(--text2);
+  letter-spacing:.04em;text-transform:uppercase;transition:var(--transition)}
+.nav-link:hover{color:var(--gold);background:var(--gold-glow)}
+#theme-btn{width:36px;height:36px;border-radius:50%;background:var(--surface);border:1px solid var(--border);
+  color:var(--gold);font-size:1rem;display:flex;align-items:center;justify-content:center;transition:var(--transition)}
+#theme-btn:hover{background:var(--gold-glow)}
+
+/* LAYOUT */
+#quiz{max-width:760px;margin:0 auto;padding:calc(64px + 48px) 20px 80px}
+
+/* HERO */
+.quiz-hero{text-align:center;margin-bottom:36px;animation:fadeUp .6s ease both}
+.hero-kr{font-family:'Noto Serif KR',serif;font-size:.85rem;color:var(--gold);letter-spacing:.3em;
+  text-transform:uppercase;margin-bottom:14px;opacity:.7}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5.5vw,3rem);font-weight:700;
+  line-height:1.12;color:var(--text)}
+.hero-title em{font-style:italic;color:var(--gold);display:block}
+.hero-sub{margin:16px auto 0;color:var(--text2);font-size:clamp(.9rem,2vw,1.02rem);font-weight:300;max-width:480px;line-height:1.6}
+.hero-line{display:flex;align-items:center;gap:12px;margin:24px auto 0;max-width:320px}
+.hero-line::before,.hero-line::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,var(--gold-dim),transparent)}
+.hero-line span{color:var(--gold);font-size:.65rem;letter-spacing:.3em}
+
+/* PROGRESS */
+.progress-wrap{margin-bottom:24px;animation:fadeUp .6s .1s ease both}
+.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;
+  font-size:.75rem;color:var(--text2);letter-spacing:.05em}
+.progress-top strong{color:var(--gold);font-weight:600}
+.progress-track{height:6px;background:var(--surface);border-radius:99px;overflow:hidden;border:1px solid var(--border)}
+.progress-fill{height:100%;width:0%;border-radius:99px;
+  background:linear-gradient(90deg,var(--gold-dim),var(--gold),var(--gold2));
+  transition:width .45s cubic-bezier(.4,0,.2,1)}
+
+/* CARD */
+.quiz-card{background:linear-gradient(180deg,var(--bg2),var(--bg3));border:1px solid var(--border);
+  border-radius:var(--card-r);padding:clamp(24px,4vw,40px);
+  box-shadow:0 24px 70px rgba(0,0,0,.45);animation:fadeUp .5s ease both;position:relative;overflow:hidden}
+.quiz-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold-dim),transparent)}
+.q-number{font-family:'Noto Serif KR',serif;font-size:.75rem;color:var(--gold);letter-spacing:.25em;opacity:.75;margin-bottom:12px}
+.q-text{font-family:'Playfair Display',serif;font-size:clamp(1.25rem,3vw,1.6rem);font-weight:600;
+  line-height:1.3;color:var(--text);margin-bottom:26px}
+
+/* OPTIONS */
+.options{display:flex;flex-direction:column;gap:12px}
+.option{display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+  padding:16px 18px;border-radius:12px;background:var(--surface);
+  border:1px solid var(--border);color:var(--text);font-size:.95rem;line-height:1.4;
+  transition:var(--transition);position:relative;overflow:hidden}
+.option:hover{border-color:var(--gold-dim);background:var(--surface2);transform:translateX(4px);
+  box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.option:hover .opt-key{background:var(--gold);color:#0a0a0c;border-color:var(--gold)}
+.opt-key{flex-shrink:0;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-weight:600;font-size:.85rem;color:var(--gold);border:1px solid var(--gold-dim);
+  background:var(--gold-glow);transition:var(--transition)}
+.option:disabled{pointer-events:none;opacity:.55}
+.option.picked{border-color:var(--gold);background:var(--gold-glow)}
+.option.picked .opt-key{background:var(--gold);color:#0a0a0c}
+
+/* RESULT */
+.result{text-align:center;animation:fadeUp .6s ease both}
+.result-kicker{font-family:'Noto Serif KR',serif;font-size:.8rem;color:var(--gold);letter-spacing:.28em;
+  text-transform:uppercase;opacity:.8;margin-bottom:16px}
+.result-emoji{font-size:3rem;line-height:1;margin-bottom:14px;filter:drop-shadow(0 6px 18px rgba(201,168,76,.35))}
+.result-title{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:700;color:var(--gold);line-height:1.15}
+.result-kr{font-family:'Noto Serif KR',serif;font-size:.95rem;color:var(--text2);letter-spacing:.08em;margin-top:6px}
+.result-desc{max-width:540px;margin:18px auto 0;color:var(--text2);font-size:.98rem;line-height:1.75}
+.result-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.result-tag{padding:5px 14px;border-radius:20px;font-size:.75rem;color:var(--gold);
+  background:var(--gold-glow);border:1px solid var(--border)}
+.result-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+.btn{padding:13px 28px;border-radius:10px;font-size:.9rem;font-weight:600;letter-spacing:.02em;transition:var(--transition)}
+.btn-primary{background:var(--gold);color:#0a0a0c;box-shadow:0 10px 30px rgba(201,168,76,.25)}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 14px 36px rgba(201,168,76,.35)}
+.btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{color:var(--gold);border-color:var(--gold-dim);background:var(--gold-glow)}
+
+/* RESULT BAR */
+.score-bar{margin:28px auto 0;max-width:440px;text-align:left}
+.score-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:.8rem;color:var(--text2)}
+.score-row .lbl{width:120px;flex-shrink:0;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score-row .track{flex:1;height:7px;background:var(--surface);border-radius:99px;overflow:hidden;border:1px solid var(--border)}
+.score-row .fill{height:100%;background:linear-gradient(90deg,var(--gold-dim),var(--gold));border-radius:99px;transition:width .8s ease}
+.score-row .pct{width:34px;text-align:right;color:var(--gold);font-weight:600;flex-shrink:0}
+
+.foot-note{margin-top:38px;text-align:center;font-size:.78rem;color:var(--text3);line-height:1.7}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){
+  .q-text{margin-bottom:20px}
+  .option{padding:14px;font-size:.9rem;gap:12px}
+  .result-actions{flex-direction:column}
+  .btn{width:100%}
+  .score-row .lbl{width:88px}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-logo" onclick="location.href='index.html'">KDrama <span>Universe</span></div>
+  <div class="nav-right">
+    <a class="nav-link" href="index.html">Início</a>
+    <a class="nav-link" href="index.html" onclick="return false">Blog</a>
+    <button id="theme-btn" onclick="toggleTheme()" title="Alternar tema">☾</button>
+  </div>
+</nav>
+
+<main id="quiz">
+
+  <header class="quiz-hero">
+    <div class="hero-kr">퀴즈 · K-Drama Quiz</div>
+    <h1 class="hero-title">Qual dorama<em>combina com você?</em></h1>
+    <p class="hero-sub">Responda 8 perguntas rápidas e descubra o dorama que tem tudo a ver com a sua personalidade.</p>
+    <div class="hero-line"><span>✦ ✦ ✦</span></div>
+  </header>
+
+  <div class="progress-wrap" id="progress-wrap">
+    <div class="progress-top">
+      <span>Pergunta <strong id="prog-cur">1</strong> de <strong id="prog-total">8</strong></span>
+      <span id="prog-pct">0%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+  </div>
+
+  <section class="quiz-card" id="stage-card">
+    <div id="quiz-body"></div>
+  </section>
+
+  <p class="foot-note">Feito para fãs de K-Drama ✨<br>Sem cadastro, sem enrolação — só diversão.</p>
+
+</main>
+
+<script>
+/* ============================================================
+   PERGUNTAS — cada opção soma 1 ponto a um "traço"
+   Traços: romance, adrenaline, cozy, emotional, fantasy, ambitious
+   ============================================================ */
+const QUESTIONS = [
+  {
+    q: "Que tipo de noite é perfeita pra você?",
+    options: [
+      { text: "Maratona romântica agarrada num cobertor", t: "romance" },
+      { text: "Um suspense que me deixa sem respirar", t: "adrenaline" },
+      { text: "Algo leve, pra rir e relaxar sem pensar", t: "cozy" },
+      { text: "Uma história que me faz chorar e refletir", t: "emotional" }
+    ]
+  },
+  {
+    q: "O que mais te atrai num personagem?",
+    options: [
+      { text: "Um romance intenso, daqueles de destino", t: "romance" },
+      { text: "Carisma de sobra e planos ousados", t: "ambitious" },
+      { text: "Um coração enorme, mesmo meio desastrado", t: "cozy" },
+      { text: "Um passado misterioso e sobrenatural", t: "fantasy" }
+    ]
+  },
+  {
+    q: "Escolha um cenário:",
+    options: [
+      { text: "Seul moderna, cheia de luzes e ambição", t: "ambitious" },
+      { text: "Uma Coreia antiga, de reis e mistérios", t: "fantasy" },
+      { text: "Uma vila simples e nostálgica dos anos 80/90", t: "cozy" },
+      { text: "Uma cidade grande, cheia de segredos e poder", t: "adrenaline" }
+    ]
+  },
+  {
+    q: "Qual trilha sonora combina com você?",
+    options: [
+      { text: "Baladas que fazem o coração apertar", t: "romance" },
+      { text: "Música épica de tirar o fôlego", t: "adrenaline" },
+      { text: "Canções nostálgicas que dão aquele quentinho", t: "cozy" },
+      { text: "Sons misteriosos e etéreos", t: "fantasy" }
+    ]
+  },
+  {
+    q: "Como você lida com um problema?",
+    options: [
+      { text: "Choro, processo e sigo mais forte", t: "emotional" },
+      { text: "Faço um plano milimétrico e vou com tudo", t: "ambitious" },
+      { text: "Chamo os amigos e a gente resolve junto", t: "cozy" },
+      { text: "Encaro de frente, sem medo de brigar", t: "adrenaline" }
+    ]
+  },
+  {
+    q: "Que final te satisfaz mais?",
+    options: [
+      { text: "Um beijo debaixo de chuva", t: "romance" },
+      { text: "A vingança sendo servida bem gelada", t: "adrenaline" },
+      { text: "Todo mundo reunido, feliz e em paz", t: "cozy" },
+      { text: "Um sacrifício que muda tudo", t: "emotional" }
+    ]
+  },
+  {
+    q: "Qual 'trope' você não resiste?",
+    options: [
+      { text: "Inimigos que viram amores", t: "romance" },
+      { text: "Herói que virou CEO por vingança", t: "ambitious" },
+      { text: "Amizade de infância que atravessa o tempo", t: "cozy" },
+      { text: "Seres sobrenaturais e maldições", t: "fantasy" }
+    ]
+  },
+  {
+    q: "Se sua vida fosse um dorama, seria:",
+    options: [
+      { text: "Um romance impossível e apaixonante", t: "romance" },
+      { text: "Uma jornada de superação e sucesso", t: "ambitious" },
+      { text: "Uma comédia do dia a dia com amigos", t: "cozy" },
+      { text: "Um drama forte sobre perdas e recomeços", t: "emotional" }
+    ]
+  }
+];
+
+/* ============================================================
+   RESULTADOS por traço
+   ============================================================ */
+const RESULTS = {
+  romance: {
+    emoji: "🌷",
+    title: "Crash Landing on You",
+    kr: "사랑의 불시착",
+    tags: ["Romance", "Destino", "Coração quentinho"],
+    desc: "Você vive por um grande amor — daqueles que atravessam fronteiras, tempestades e até continentes. Sensível, leal e apaixonado, seu coração acredita no destino e nos finais de tirar o fôlego. Um dorama romântico intenso é a sua cara."
+  },
+  adrenaline: {
+    emoji: "🔥",
+    title: "Vincenzo",
+    kr: "빈센조",
+    tags: ["Ação", "Humor", "Vingança"],
+    desc: "Você tem energia de sobra, opinião forte e zero paciência pra injustiça. Carismático e estratégico, gosta de uma boa dose de ação com humor afiado. Seu dorama ideal tem reviravoltas, tiradas geniais e justiça sendo servida com estilo."
+  },
+  cozy: {
+    emoji: "🍜",
+    title: "Reply 1988",
+    kr: "응답하라 1988",
+    tags: ["Amizade", "Nostalgia", "Slice of life"],
+    desc: "Você valoriza as pequenas coisas: os amigos de sempre, uma refeição em família e as memórias que aquecem o peito. Seu dorama ideal é leve, cheio de afeto e daquele aconchego que faz a gente sorrir sem perceber."
+  },
+  emotional: {
+    emoji: "🌧️",
+    title: "My Mister",
+    kr: "나의 아저씨",
+    tags: ["Drama", "Emoção", "Recomeços"],
+    desc: "Você sente tudo fundo e não tem medo de encarar a vida como ela é. Suas histórias favoritas têm peso, verdade e catarse — aquelas que fazem chorar e sair transformado. Um drama humano e profundo é exatamente o seu tipo."
+  },
+  fantasy: {
+    emoji: "✨",
+    title: "Goblin",
+    kr: "도깨비",
+    tags: ["Fantasia", "Destino", "Romance sobrenatural"],
+    desc: "Você tem um lado sonhador e acredita em magia, destino e histórias que vão além do real. Seu dorama ideal mistura fantasia, romance e um toque de melancolia — daqueles que ficam na memória por muito tempo."
+  },
+  ambitious: {
+    emoji: "💼",
+    title: "Itaewon Class",
+    kr: "이태원 클라쓰",
+    tags: ["Superação", "Ambição", "Justiça"],
+    desc: "Você tem garra, visão e não abaixa a cabeça diante dos obstáculos. Gosta de histórias de superação, justiça e gente que constrói o próprio caminho. Seu dorama ideal é inspirador, intenso e cheio de atitude."
+  }
+};
+
+const TRAIT_LABELS = {
+  romance: "Romance",
+  adrenaline: "Ação",
+  cozy: "Aconchego",
+  emotional: "Emoção",
+  fantasy: "Fantasia",
+  ambitious: "Ambição"
+};
+
+/* ============================================================
+   ESTADO + LÓGICA
+   ============================================================ */
+let idx = 0;
+const scores = { romance:0, adrenaline:0, cozy:0, emotional:0, fantasy:0, ambitious:0 };
+
+const elBody   = document.getElementById('quiz-body');
+const elCur    = document.getElementById('prog-cur');
+const elTotal  = document.getElementById('prog-total');
+const elPct    = document.getElementById('prog-pct');
+const elFill   = document.getElementById('prog-fill');
+const elCard   = document.getElementById('stage-card');
+
+elTotal.textContent = QUESTIONS.length;
+
+function updateProgress() {
+  const done = idx;
+  const pct = Math.round((done / QUESTIONS.length) * 100);
+  elFill.style.width = pct + '%';
+  elPct.textContent = pct + '%';
+  elCur.textContent = Math.min(idx + 1, QUESTIONS.length);
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[idx];
+  updateProgress();
+
+  elBody.innerHTML = `
+    <div class="q-number">Pergunta ${idx + 1}</div>
+    <h2 class="q-text">${q.q}</h2>
+    <div class="options">
+      ${q.options.map((opt, i) => `
+        <button class="option" data-t="${opt.t}" data-i="${i}">
+          <span class="opt-key">${String.fromCharCode(65 + i)}</span>
+          <span>${opt.text}</span>
+        </button>
+      `).join('')}
+    </div>
+  `;
+
+  elBody.querySelectorAll('.option').forEach(btn => {
+    btn.addEventListener('click', () => pick(btn));
+  });
+
+  elCard.style.animation = 'none';
+  void elCard.offsetWidth;
+  elCard.style.animation = 'fadeUp .45s ease both';
+}
+
+function pick(btn) {
+  if (btn.disabled) return;
+  const trait = btn.dataset.t;
+  scores[trait] = (scores[trait] || 0) + 1;
+
+  elBody.querySelectorAll('.option').forEach(b => { b.disabled = true; });
+  btn.classList.add('picked');
+
+  setTimeout(() => {
+    idx++;
+    if (idx < QUESTIONS.length) {
+      renderQuestion();
+    } else {
+      renderResult();
+    }
+  }, 320);
+}
+
+function renderResult() {
+  elFill.style.width = '100%';
+  elPct.textContent = '100%';
+  elCur.textContent = QUESTIONS.length;
+  document.getElementById('progress-wrap').scrollIntoView({ behavior:'smooth', block:'start' });
+
+  let winner = 'romance';
+  Object.keys(scores).forEach(k => { if (scores[k] > scores[winner]) winner = k; });
+  const r = RESULTS[winner];
+
+  const total = Object.values(scores).reduce((a, b) => a + b, 0) || 1;
+
+  const bars = Object.keys(scores)
+    .sort((a, b) => scores[b] - scores[a])
+    .filter(k => scores[k] > 0)
+    .map(k => {
+      const pct = Math.round((scores[k] / total) * 100);
+      return `<div class="score-row">
+        <span class="lbl">${TRAIT_LABELS[k]}</span>
+        <span class="track"><span class="fill" style="width:${pct}%"></span></span>
+        <span class="pct">${pct}%</span>
+      </div>`;
+    }).join('');
+
+  elBody.innerHTML = `
+    <div class="result">
+      <div class="result-kicker">Seu resultado</div>
+      <div class="result-emoji">${r.emoji}</div>
+      <h2 class="result-title">${r.title}</h2>
+      <div class="result-kr">${r.kr}</div>
+      <p class="result-desc">${r.desc}</p>
+      <div class="result-tags">${r.tags.map(t => `<span class="result-tag">${t}</span>`).join('')}</div>
+
+      <div class="score-bar">${bars}</div>
+
+      <div class="result-actions">
+        <button class="btn btn-primary" onclick="restart()">Refazer o quiz ↻</button>
+        <button class="btn btn-ghost" onclick="shareResult('${r.title}')">Compartilhar ↗</button>
+      </div>
+    </div>
+  `;
+
+  // anima as barras
+  requestAnimationFrame(() => {
+    document.querySelectorAll('.score-row .fill').forEach(f => {
+      const w = f.style.width; f.style.width = '0%';
+      setTimeout(() => { f.style.width = w; }, 60);
+    });
+  });
+
+  elCard.style.animation = 'none';
+  void elCard.offsetWidth;
+  elCard.style.animation = 'fadeUp .5s ease both';
+}
+
+function restart() {
+  idx = 0;
+  Object.keys(scores).forEach(k => scores[k] = 0);
+  document.getElementById('progress-wrap').scrollIntoView({ behavior:'smooth', block:'start' });
+  renderQuestion();
+}
+
+function shareResult(title) {
+  const text = `Meu resultado no quiz de K-Drama do KDrama Universe: ${title}! Descobre você também 👉`;
+  const url = location.href;
+  if (navigator.share) {
+    navigator.share({ title: 'Quiz de Doramas', text, url }).catch(() => {});
+  } else {
+    const full = `${text} ${url}`;
+    navigator.clipboard?.writeText(full).then(() => {
+      const btn = event?.target?.closest?.('button');
+      if (btn) { const old = btn.textContent; btn.textContent = 'Copiado! ✓'; setTimeout(() => btn.textContent = old, 1800); }
+    }).catch(() => {});
+  }
+}
+
+/* Tema */
+function toggleTheme() {
+  const html = document.documentElement;
+  const isLight = html.getAttribute('data-theme') === 'light';
+  html.setAttribute('data-theme', isLight ? 'dark' : 'light');
+  document.getElementById('theme-btn').textContent = isLight ? '☾' : '☀';
+  try { localStorage.setItem('kdu-theme', isLight ? 'dark' : 'light'); } catch(e){}
+}
+(function initTheme() {
+  try {
+    const saved = localStorage.getItem('kdu-theme');
+    if (saved === 'light') { document.documentElement.setAttribute('data-theme','light'); }
+  } catch(e){}
+  document.getElementById('theme-btn').textContent =
+    document.documentElement.getAttribute('data-theme') === 'light' ? '☀' : '☾';
+})();
+
+/* Start */
+renderQuestion();
+</script>
+</body>
+</html>
