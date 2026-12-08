@@ -1238,6 +1238,64 @@ select.filter-select:focus{border-color:var(--gold-dim)}
   #page-play .score-row .lbl{width:88px}
 }
 
+/* ===== K-PLAY ADMIN ===== */
+#page-kplay-admin .kplay-admin-wrap{max-width:1100px;margin:0 auto;padding:48px 20px 120px}
+#page-kplay-admin .kplay-page-head{margin-bottom:26px}
+#page-kplay-admin .kplay-page-head h2{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;margin-bottom:8px}
+#page-kplay-admin .kplay-page-head h2 em{color:var(--gold);font-style:italic}
+#page-kplay-admin .kplay-page-head p{color:var(--text2);font-size:.9rem;line-height:1.6;max-width:640px}
+#page-kplay-admin .kplay-auth-gate{max-width:440px;margin:24px auto;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:30px}
+#page-kplay-admin .kplay-auth-gate h3{font-size:1.08rem;margin-bottom:8px}
+#page-kplay-admin .kplay-auth-gate p{color:var(--text2);font-size:.85rem;line-height:1.6;margin-bottom:18px}
+#page-kplay-admin label{display:block;font-size:.74rem;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin:0 0 7px;font-weight:600}
+#page-kplay-admin input[type=text],#page-kplay-admin input[type=email],#page-kplay-admin input[type=password],#page-kplay-admin input[type=number],#page-kplay-admin select,#page-kplay-admin textarea{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;color:var(--text);font-size:.9rem;font-family:inherit;outline:none;transition:var(--transition)}
+#page-kplay-admin input:focus,#page-kplay-admin select:focus,#page-kplay-admin textarea:focus{border-color:var(--gold-dim)}
+#page-kplay-admin .kplay-field{margin-bottom:14px}
+#page-kplay-admin .kplay-hint{font-size:.75rem;color:var(--text3);margin-top:6px;line-height:1.5}
+#page-kplay-admin .kplay-msg{font-size:.82rem;margin-top:12px;line-height:1.5;min-height:18px}
+#page-kplay-admin .kplay-msg.err{color:#ff8a8a}
+#page-kplay-admin .kplay-msg.ok{color:#7ddc9f}
+#page-kplay-admin .kplay-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+#page-kplay-admin .kplay-toolbar .spacer{flex:1}
+#page-kplay-admin .kplay-list{display:flex;flex-direction:column;gap:14px}
+#page-kplay-admin .kplay-item{display:grid;grid-template-columns:130px 1fr auto;gap:16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;align-items:center}
+#page-kplay-admin .kplay-thumb{width:130px;height:78px;object-fit:cover;border-radius:8px;background:var(--bg3);display:block}
+#page-kplay-admin .kplay-item-main{min-width:0}
+#page-kplay-admin .kplay-item-title{font-weight:700;font-size:.98rem;margin-bottom:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#page-kplay-admin .kplay-opts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+#page-kplay-admin .kplay-opt-chip{font-size:.74rem;color:var(--text2);background:var(--bg3);border:1px solid var(--border);border-radius:999px;padding:3px 10px}
+#page-kplay-admin .kplay-opt-chip.correct{color:var(--gold);border-color:var(--gold-dim)}
+#page-kplay-admin .kplay-badge{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--border)}
+#page-kplay-admin .kplay-badge.on{color:#7ddc9f;border-color:rgba(125,220,159,.4);background:rgba(125,220,159,.08)}
+#page-kplay-admin .kplay-badge.off{color:var(--text3);background:var(--bg3)}
+#page-kplay-admin .kplay-item-actions{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+#page-kplay-admin .kplay-item-actions .btn-gold,#page-kplay-admin .kplay-item-actions .btn-outline{padding:8px 14px;font-size:.8rem;justify-content:center}
+#page-kplay-admin .kplay-danger{color:#ff8a8a;border-color:rgba(255,138,138,.4)}
+#page-kplay-admin .kplay-empty{padding:40px 20px;text-align:center;color:var(--text2);background:var(--surface);border:1px dashed var(--border);border-radius:12px;font-size:.9rem;line-height:1.7}
+#kplay-form-overlay .kplay-form-card{max-width:640px;padding:28px}
+#kplay-form-overlay .kplay-form-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+#kplay-form-overlay .kplay-form-head h3{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700}
+#kplay-form-overlay .kplay-close{background:none;border:none;color:var(--text2);font-size:1.4rem;line-height:1;cursor:pointer;padding:4px 8px}
+#kplay-form-overlay .kplay-close:hover{color:var(--gold)}
+#kplay-form-overlay .kplay-img-row{display:flex;gap:14px;align-items:flex-start}
+#kplay-form-overlay .kplay-preview-img{width:150px;height:96px;border-radius:8px;object-fit:cover;background:var(--bg3);border:1px solid var(--border);flex-shrink:0}
+#kplay-form-overlay .kplay-file-wrap{flex:1;min-width:0}
+#kplay-form-overlay .kplay-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#kplay-form-overlay .kplay-form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+#kplay-form-overlay .kplay-form-preview{margin-top:18px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px}
+#kplay-form-overlay .kplay-form-preview .pf-title{font-size:.75rem;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+#kplay-form-overlay .kplay-form-preview .pf-q{font-weight:700;margin-bottom:10px;font-size:.92rem}
+#kplay-form-overlay .kplay-form-preview .pf-opt{font-size:.84rem;color:var(--text2);padding:6px 10px;border:1px solid var(--border);border-radius:7px;margin-bottom:6px;display:flex;gap:8px}
+#kplay-form-overlay .kplay-form-preview .pf-opt.correct{color:var(--gold);border-color:var(--gold-dim);background:rgba(201,168,76,.06)}
+@media(max-width:700px){
+  #page-kplay-admin .kplay-item{grid-template-columns:1fr}
+  #page-kplay-admin .kplay-thumb{width:100%;height:170px}
+  #page-kplay-admin .kplay-item-actions{flex-direction:row;flex-wrap:wrap}
+  #kplay-form-overlay .kplay-img-row{flex-direction:column}
+  #kplay-form-overlay .kplay-preview-img{width:100%;height:180px}
+  #kplay-form-overlay .kplay-grid2{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
@@ -1677,7 +1735,202 @@ select.filter-select:focus{border-color:var(--gold-dim)}
         <div id="github-status" class="config-status"></div>
       </div>
 
+      <!-- K-PLAY -->
+      <div class="config-card">
+        <h3>🎮 K-Play — "De qual dorama é essa cena?"</h3>
+        <p style="font-size:.85rem;color:var(--text2);line-height:1.6;margin-bottom:16px">Cadastre, edite, publique ou desative as cenas do jogo. As alterações aparecem no Play Universe sem republicar o site.</p>
+        <button class="btn-gold" onclick="navigate('kplay-admin')">Gerenciar cenas do jogo</button>
+      </div>
+
     </div>
+  </div>
+  <!-- ================= PLAY UNIVERSE (quiz) ================= -->
+  <div class="page" id="page-play">
+    <main id="play">
+
+      <!-- HUB -->
+      <section class="view active" id="view-hub">
+        <header class="quiz-hero">
+          <div class="hero-kr">놀이 · K-Play</div>
+          <h1 class="hero-title">Play <em>Universe</em></h1>
+          <p class="hero-sub">Joguinhos para fãs de K-Drama: descubra seu dorama ideal, teste sua memória e se divirta.</p>
+          <div class="hero-line"><span>✦ ✦ ✦</span></div>
+        </header>
+
+        <div class="games-grid">
+          <button class="game-card" onclick="openPersonality()">
+            <div class="game-emoji">🌷</div>
+            <div class="game-title">Qual dorama combina com você?</div>
+            <div class="game-desc">Responda 8 perguntas sobre a sua personalidade e descubra qual dorama tem tudo a ver com você.</div>
+            <span class="game-cta">Jogar <span class="arrow">→</span></span>
+          </button>
+
+          <button class="game-card" onclick="openSceneGame()">
+            <div class="game-emoji">🎬</div>
+            <div class="game-title">De qual dorama é essa cena?</div>
+            <div class="game-desc">Olhe a cena e escolha entre quatro títulos qual produção aparece na imagem. Será que você reconhece?</div>
+            <span class="game-cta">Jogar <span class="arrow">→</span></span>
+          </button>
+
+          <div class="game-card soon">
+            <span class="game-badge">Em breve</span>
+            <div class="game-emoji">🎲</div>
+            <div class="game-title">Mais brincadeiras</div>
+            <div class="game-desc">Novos jogos chegando em breve. Volte sempre ao Play Universe.</div>
+            <span class="game-cta">Em breve</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PERSONALITY -->
+      <section class="view" id="view-personality">
+        <button class="back-btn" onclick="showView('hub')">← Play Universe</button>
+        <header class="quiz-hero small">
+          <div class="hero-kr">퀴즈 · Personalidade</div>
+          <h1 class="hero-title">Qual dorama <em>combina com você?</em></h1>
+          <p class="hero-sub">Responda 8 perguntas rápidas e descubra o dorama que tem tudo a ver com a sua personalidade.</p>
+        </header>
+
+        <div class="progress-wrap">
+          <div class="progress-top">
+            <span>Pergunta <strong id="p-cur">1</strong> de <strong id="p-total">8</strong></span>
+            <span id="p-pct">0%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="p-fill"></div></div>
+        </div>
+
+        <section class="quiz-card" id="p-card">
+          <div id="p-body"></div>
+        </section>
+      </section>
+
+      <!-- SCENE GAME -->
+      <section class="view" id="view-scene">
+        <button class="back-btn" onclick="showView('hub')">← Play Universe</button>
+        <header class="quiz-hero small">
+          <div class="hero-kr">게임 · Cena</div>
+          <h1 class="hero-title">De qual dorama <em>é essa cena?</em></h1>
+        </header>
+
+        <section class="quiz-card" id="scene-card">
+          <div id="scene-body"></div>
+        </section>
+      </section>
+
+      <p class="foot-note">Feito para fãs de K-Drama ✨<br>Sem cadastro, sem enrolação — só diversão.</p>
+
+    </main>
+  </div>
+
+  <!-- ================= K-PLAY ADMIN ================= -->
+  <div class="page" id="page-kplay-admin">
+    <div class="kplay-admin-wrap">
+      <div class="kplay-page-head">
+        <h2>K-Play <em>· Cenas</em></h2>
+        <p>Gerencie as perguntas de "De qual dorama é essa cena?". As cenas ativas aparecem no jogo automaticamente, sem republicar o site.</p>
+      </div>
+
+      <div id="kplay-restricted" class="kplay-empty" style="display:none">Acesso restrito.</div>
+
+      <div id="kplay-auth-gate" class="kplay-auth-gate" style="display:none">
+        <h3>Entrar como administrador</h3>
+        <p>Use o e-mail e a senha do usuário admin cadastrado no Supabase Auth.</p>
+        <div class="kplay-field">
+          <label for="kplay-login-email">E-mail</label>
+          <input type="email" id="kplay-login-email" autocomplete="username" placeholder="voce@exemplo.com">
+        </div>
+        <div class="kplay-field">
+          <label for="kplay-login-pass">Senha</label>
+          <input type="password" id="kplay-login-pass" autocomplete="current-password" placeholder="••••••••">
+        </div>
+        <button class="btn-gold" onclick="kplayLogin()" id="kplay-login-btn">Entrar</button>
+        <div id="kplay-login-msg" class="kplay-msg"></div>
+      </div>
+
+      <div id="kplay-admin-body" style="display:none">
+        <div class="kplay-toolbar">
+          <button class="btn-gold" onclick="kplayOpenForm()">+ Nova pergunta</button>
+          <button class="btn-outline" onclick="kplayLoadList(true)">↻ Atualizar</button>
+          <span class="spacer"></span>
+          <button class="btn-outline" onclick="kplayLogout()">Sair</button>
+        </div>
+        <div id="kplay-list" class="kplay-list"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- K-PLAY FORM MODAL -->
+<div class="modal-overlay" id="kplay-form-overlay" onclick="kplayCloseFormIfBackdrop(event)">
+  <div class="modal-card kplay-form-card" onclick="event.stopPropagation()">
+    <div class="kplay-form-head">
+      <h3 id="kplay-form-title">Nova pergunta</h3>
+      <button class="kplay-close" onclick="kplayCloseForm()" title="Fechar">✕</button>
+    </div>
+
+    <input type="hidden" id="kplay-f-id">
+    <input type="hidden" id="kplay-f-imagem">
+
+    <div class="kplay-field">
+      <label for="kplay-f-file">Imagem da cena</label>
+      <div class="kplay-img-row">
+        <img id="kplay-f-preview" class="kplay-preview-img" alt="Prévia da cena">
+        <div class="kplay-file-wrap">
+          <input type="file" id="kplay-f-file" accept="image/*" onchange="kplayHandleFile(this)">
+          <p class="kplay-hint">JPG/PNG/WebP até 6 MB. O upload é feito ao selecionar o arquivo.</p>
+          <div id="kplay-f-upload-msg" class="kplay-msg"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kplay-field">
+      <label for="kplay-f-titulo">Dorama correto (resposta)</label>
+      <input type="text" id="kplay-f-titulo" placeholder="Ex.: Goblin">
+    </div>
+
+    <div class="kplay-field">
+      <label>Alternativas</label>
+      <div class="kplay-grid2">
+        <input type="text" id="kplay-f-opt0" placeholder="Alternativa A">
+        <input type="text" id="kplay-f-opt1" placeholder="Alternativa B">
+        <input type="text" id="kplay-f-opt2" placeholder="Alternativa C">
+        <input type="text" id="kplay-f-opt3" placeholder="Alternativa D">
+      </div>
+      <p class="kplay-hint">Preencha as 4 alternativas, incluindo o título correto.</p>
+    </div>
+
+    <div class="kplay-grid2">
+      <div class="kplay-field">
+        <label for="kplay-f-correta">Alternativa correta</label>
+        <select id="kplay-f-correta">
+          <option value="0">A</option>
+          <option value="1">B</option>
+          <option value="2">C</option>
+          <option value="3">D</option>
+        </select>
+      </div>
+      <div class="kplay-field">
+        <label for="kplay-f-ativo">Status</label>
+        <select id="kplay-f-ativo">
+          <option value="1">Ativa (aparece no jogo)</option>
+          <option value="0">Inativa</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="kplay-field">
+      <label for="kplay-f-ordem">Ordem (opcional)</label>
+      <input type="number" id="kplay-f-ordem" placeholder="Ex.: 1">
+    </div>
+
+    <div class="kplay-form-preview" id="kplay-form-preview"></div>
+
+    <div class="kplay-form-actions">
+      <button class="btn-outline" onclick="kplayPreviewForm()">Pré-visualizar</button>
+      <button class="btn-gold" onclick="kplaySaveForm()" id="kplay-save-btn">Salvar pergunta</button>
+    </div>
+    <div id="kplay-form-msg" class="kplay-msg"></div>
   </div>
 </div>
 
@@ -2279,6 +2532,7 @@ function navigate(page, id) {
   if (pageAlias === 'post' && id)               renderPost(id);
   if (pageAlias === 'direcao')                  renderDirecao();
   if (pageAlias === 'play' && typeof renderPlay === 'function') renderPlay(id);
+  if (pageAlias === 'kplay-admin' && typeof renderKplayAdmin === 'function') renderKplayAdmin();
   if (pageAlias === 'agencias')                 renderAgencias();
   if (pageAlias === 'diretor' && id)            renderDiretor(id);
   if (pageAlias === 'config') {
@@ -9673,84 +9927,6 @@ function cardContextMenu(e, page, id) {
       <button class="btn-gold" onclick="bfSalvar()">Salvar Post</button>
     </div>
   </div>
-
-  <!-- ================= PLAY UNIVERSE (quiz) ================= -->
-  <div class="page" id="page-play">
-    <main id="play">
-
-      <!-- HUB -->
-      <section class="view active" id="view-hub">
-        <header class="quiz-hero">
-          <div class="hero-kr">놀이 · K-Play</div>
-          <h1 class="hero-title">Play <em>Universe</em></h1>
-          <p class="hero-sub">Joguinhos para fãs de K-Drama: descubra seu dorama ideal, teste sua memória e se divirta.</p>
-          <div class="hero-line"><span>✦ ✦ ✦</span></div>
-        </header>
-
-        <div class="games-grid">
-          <button class="game-card" onclick="openPersonality()">
-            <div class="game-emoji">🌷</div>
-            <div class="game-title">Qual dorama combina com você?</div>
-            <div class="game-desc">Responda 8 perguntas sobre a sua personalidade e descubra qual dorama tem tudo a ver com você.</div>
-            <span class="game-cta">Jogar <span class="arrow">→</span></span>
-          </button>
-
-          <button class="game-card" onclick="openSceneGame()">
-            <div class="game-emoji">🎬</div>
-            <div class="game-title">De qual dorama é essa cena?</div>
-            <div class="game-desc">Olhe a cena e escolha entre quatro títulos qual produção aparece na imagem. Será que você reconhece?</div>
-            <span class="game-cta">Jogar <span class="arrow">→</span></span>
-          </button>
-
-          <div class="game-card soon">
-            <span class="game-badge">Em breve</span>
-            <div class="game-emoji">🎲</div>
-            <div class="game-title">Mais brincadeiras</div>
-            <div class="game-desc">Novos jogos chegando em breve. Volte sempre ao Play Universe.</div>
-            <span class="game-cta">Em breve</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- PERSONALITY -->
-      <section class="view" id="view-personality">
-        <button class="back-btn" onclick="showView('hub')">← Play Universe</button>
-        <header class="quiz-hero small">
-          <div class="hero-kr">퀴즈 · Personalidade</div>
-          <h1 class="hero-title">Qual dorama <em>combina com você?</em></h1>
-          <p class="hero-sub">Responda 8 perguntas rápidas e descubra o dorama que tem tudo a ver com a sua personalidade.</p>
-        </header>
-
-        <div class="progress-wrap">
-          <div class="progress-top">
-            <span>Pergunta <strong id="p-cur">1</strong> de <strong id="p-total">8</strong></span>
-            <span id="p-pct">0%</span>
-          </div>
-          <div class="progress-track"><div class="progress-fill" id="p-fill"></div></div>
-        </div>
-
-        <section class="quiz-card" id="p-card">
-          <div id="p-body"></div>
-        </section>
-      </section>
-
-      <!-- SCENE GAME -->
-      <section class="view" id="view-scene">
-        <button class="back-btn" onclick="showView('hub')">← Play Universe</button>
-        <header class="quiz-hero small">
-          <div class="hero-kr">게임 · Cena</div>
-          <h1 class="hero-title">De qual dorama <em>é essa cena?</em></h1>
-        </header>
-
-        <section class="quiz-card" id="scene-card">
-          <div id="scene-body"></div>
-        </section>
-      </section>
-
-      <p class="foot-note">Feito para fãs de K-Drama ✨<br>Sem cadastro, sem enrolação — só diversão.</p>
-
-    </main>
-  </div>
 </div>
 
 
@@ -9842,8 +10018,16 @@ function openPersonality(){
   restartPersonality();
 }
 
-function openSceneGame(){
+async function openSceneGame(){
   showView('scene');
+  if(scBody){
+    scBody.innerHTML = `<div class="game-entry">
+      <div class="entry-emoji">🎬</div>
+      <h2 class="entry-title">Carregando cenas…</h2>
+      <p class="entry-desc">Buscando as perguntas publicadas.</p>
+    </div>`;
+  }
+  await loadScenePool();
   renderSceneEntry();
 }
 
@@ -9998,8 +10182,43 @@ function renderPResult(){
 /* ============================================================
    JOGO 2 — DE QUAL DORAMA É ESSA CENA?
    ============================================================ */
-const SCENES = (window.DRAMA_SCENES || []).filter(s => s && s.title && s.image);
+const FALLBACK_SCENES = (window.DRAMA_SCENES || []).filter(s => s && s.title && s.image);
 const SCENE_PER_MATCH = 10;
+
+let ACTIVE_SCENES = [];
+let scenePoolSource = 'local';
+
+function fallbackScenePool(){
+  return FALLBACK_SCENES.map(s => ({ id:s.id, title:s.title, image:s.image, options:null }));
+}
+
+function normalizeKplayRow(row){
+  const titulo = String((row && row.titulo_correto) || '').trim();
+  const imagem = String((row && row.imagem_url) || '').trim();
+  const opcoes = Array.isArray(row && row.opcoes) ? row.opcoes.map(o => String(o == null ? '' : o).trim()) : [];
+  if(!titulo || !imagem || opcoes.length !== 4) return null;
+  if(opcoes.some(o => !o)) return null;
+  if(new Set(opcoes.map(o => o.toLowerCase())).size !== 4) return null;
+  if(!opcoes.some(o => o.toLowerCase() === titulo.toLowerCase())) return null;
+  return { id: row.id, title: titulo, image: imagem, options: opcoes };
+}
+
+async function loadScenePool(){
+  try{
+    const url = SB_URL + '/rest/v1/kplay_cenas?select=id,titulo_correto,imagem_url,opcoes&ativo=eq.true&order=created_at.desc&limit=200';
+    const res = await fetch(url, { headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY } });
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const rows = await res.json();
+    const valid = (Array.isArray(rows) ? rows : []).map(normalizeKplayRow).filter(Boolean);
+    if(valid.length){
+      ACTIVE_SCENES = valid;
+      scenePoolSource = 'supabase';
+      return;
+    }
+  } catch(e){ /* usa fallback local */ }
+  ACTIVE_SCENES = fallbackScenePool();
+  scenePoolSource = 'local';
+}
 
 let sc = null;
 let scLocked = false;
@@ -10014,12 +10233,12 @@ function shuffle(arr){
 }
 
 function renderSceneEntry(){
-  const n = Math.min(SCENE_PER_MATCH, SCENES.length);
-  if(SCENES.length < 4){
+  const n = Math.min(SCENE_PER_MATCH, ACTIVE_SCENES.length);
+  if(ACTIVE_SCENES.length < 1){
     scBody.innerHTML = `<div class="game-entry">
       <div class="entry-emoji">🎬</div>
       <h2 class="entry-title">De qual dorama é essa cena?</h2>
-      <p class="entry-desc">Ainda não há cenas suficientes cadastradas para montar uma partida. Volte em breve!</p>
+      <p class="entry-desc">Ainda não há cenas publicadas para montar uma partida. Volte em breve!</p>
       <div class="entry-actions"><button class="btn btn-ghost" onclick="showView('hub')">← Voltar ao Play Universe</button></div>
     </div>`;
     return;
@@ -10038,16 +10257,21 @@ function renderSceneEntry(){
 }
 
 function startSceneGame(){
-  const pool = shuffle(SCENES);
+  const pool = shuffle(ACTIVE_SCENES);
   const chosen = pool.slice(0, SCENE_PER_MATCH);
-  const allTitles = [...new Set(SCENES.map(s => s.title))];
+  const allTitles = [...new Set(ACTIVE_SCENES.map(s => s.title))];
   const rounds = [];
 
   for(const item of chosen){
-    const others = allTitles.filter(t => t !== item.title);
-    if(others.length < 3) continue;
-    const distractors = shuffle(others).slice(0,3);
-    const options = shuffle([item.title, ...distractors]);
+    let options;
+    if(Array.isArray(item.options) && item.options.length === 4){
+      options = shuffle(item.options.slice());
+    } else {
+      const others = allTitles.filter(t => t !== item.title);
+      if(others.length < 3) continue;
+      const distractors = shuffle(others).slice(0,3);
+      options = shuffle([item.title, ...distractors]);
+    }
     rounds.push({ id:item.id, title:item.title, image:item.image, options });
   }
 
@@ -10261,6 +10485,367 @@ function toast(msg){
 /* HELPERS */
 function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function escapeAttr(s){ return escapeHtml(s); }
+</script>
+
+<script>
+/* ============================================================
+   K-PLAY ADMIN — login Supabase Auth + CRUD via Edge Function
+   ============================================================ */
+const KPLAY_FUNCTIONS_URL = SB_URL + '/functions/v1/kplay-admin';
+const KPLAY_TOKEN_KEY = 'kplay_admin_jwt';
+let KPLAY_ROWS = [];
+
+function kplayGetToken(){
+  try { return sessionStorage.getItem(KPLAY_TOKEN_KEY) || ''; } catch(e){ return ''; }
+}
+function kplaySetToken(token){
+  try {
+    if(token) sessionStorage.setItem(KPLAY_TOKEN_KEY, token);
+    else sessionStorage.removeItem(KPLAY_TOKEN_KEY);
+  } catch(e){}
+}
+function kplaySetMsg(id, text, type){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.textContent = text || '';
+  el.className = 'kplay-msg' + (type ? ' ' + type : '');
+}
+function kplayShowGate(){
+  const gate = document.getElementById('kplay-auth-gate');
+  const body = document.getElementById('kplay-admin-body');
+  if(gate) gate.style.display = '';
+  if(body) body.style.display = 'none';
+  kplaySetMsg('kplay-login-msg', '', '');
+  setTimeout(() => {
+    const email = document.getElementById('kplay-login-email');
+    if(email) email.focus();
+  }, 80);
+}
+function kplayShowAdmin(){
+  const gate = document.getElementById('kplay-auth-gate');
+  const body = document.getElementById('kplay-admin-body');
+  if(gate) gate.style.display = 'none';
+  if(body) body.style.display = '';
+  kplaySetMsg('kplay-login-msg', '', '');
+}
+
+function renderKplayAdmin(){
+  const restricted = document.getElementById('kplay-restricted');
+  if(typeof isOwner !== 'function' || !isOwner()){
+    if(restricted) restricted.style.display = '';
+    const gate = document.getElementById('kplay-auth-gate');
+    const body = document.getElementById('kplay-admin-body');
+    if(gate) gate.style.display = 'none';
+    if(body) body.style.display = 'none';
+    return;
+  }
+  if(restricted) restricted.style.display = 'none';
+  if(kplayGetToken()){
+    kplayShowAdmin();
+    kplayLoadList();
+  } else {
+    kplayShowGate();
+  }
+}
+
+async function kplayLogin(){
+  const email = (document.getElementById('kplay-login-email').value || '').trim();
+  const pass = document.getElementById('kplay-login-pass').value || '';
+  const btn = document.getElementById('kplay-login-btn');
+
+  if(!email || !pass){ kplaySetMsg('kplay-login-msg', 'Informe e-mail e senha.', 'err'); return; }
+
+  btn.disabled = true;
+  kplaySetMsg('kplay-login-msg', 'Entrando…', '');
+
+  try {
+    const res = await fetch(SB_URL + '/auth/v1/token?grant_type=password', {
+      method: 'POST',
+      headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password: pass })
+    });
+    const data = await res.json().catch(() => ({}));
+    if(!res.ok || !data.access_token){
+      throw new Error(data.error_description || data.msg || data.error || 'E-mail ou senha inválidos.');
+    }
+    kplaySetToken(data.access_token);
+    document.getElementById('kplay-login-pass').value = '';
+    kplayShowAdmin();
+    await kplayLoadList();
+  } catch(e){
+    kplaySetMsg('kplay-login-msg', e.message || 'Não foi possível entrar.', 'err');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function kplayLogout(){
+  kplaySetToken('');
+  KPLAY_ROWS = [];
+  const list = document.getElementById('kplay-list');
+  if(list) list.innerHTML = '';
+  kplayShowGate();
+  toast('Sessão encerrada.');
+}
+
+async function kplayApi(action, payload){
+  const token = kplayGetToken();
+  if(!token) throw new Error('Faça login para continuar.');
+  const res = await fetch(KPLAY_FUNCTIONS_URL + '?action=' + encodeURIComponent(action), {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload || {})
+  });
+  const data = await res.json().catch(() => ({}));
+  if(res.status === 401){
+    kplaySetToken('');
+    kplayShowGate();
+    throw new Error('Sessão expirada. Entre novamente.');
+  }
+  if(!res.ok) throw new Error(data.error || ('Erro ' + res.status));
+  return data;
+}
+
+async function kplayLoadList(){
+  const list = document.getElementById('kplay-list');
+  if(!list) return;
+  list.innerHTML = '<div class="kplay-empty">Carregando cenas…</div>';
+  try {
+    const data = await kplayApi('list', {});
+    KPLAY_ROWS = Array.isArray(data.cenas) ? data.cenas : [];
+    if(!KPLAY_ROWS.length){
+      list.innerHTML = '<div class="kplay-empty">Nenhuma cena cadastrada ainda.<br>Clique em <strong>+ Nova pergunta</strong> para começar.</div>';
+      return;
+    }
+    list.innerHTML = KPLAY_ROWS.map(kplayItemHtml).join('');
+  } catch(e){
+    list.innerHTML = '<div class="kplay-empty">' + escapeHtml(e.message || 'Erro ao carregar.') + '</div>';
+  }
+}
+
+function kplayItemHtml(row){
+  const ativo = row.ativo === true;
+  const titulo = String(row.titulo_correto || '').trim();
+  const opts = Array.isArray(row.opcoes) ? row.opcoes : [];
+  const chips = opts.map(o => {
+    const isCorrect = String(o || '').trim().toLowerCase() === titulo.toLowerCase();
+    return '<span class="kplay-opt-chip' + (isCorrect ? ' correct' : '') + '">' + escapeHtml(o) + '</span>';
+  }).join('');
+  const img = row.imagem_url
+    ? '<img class="kplay-thumb" src="' + escapeAttr(row.imagem_url) + '" alt="' + escapeAttr(titulo) + '" loading="lazy" onerror="this.style.opacity=\'.25\'">'
+    : '<div class="kplay-thumb"></div>';
+  return '<div class="kplay-item">' +
+    img +
+    '<div class="kplay-item-main">' +
+      '<div class="kplay-item-title">' + escapeHtml(titulo || 'Sem título') + '</div>' +
+      '<div class="kplay-opts">' + chips + '</div>' +
+      '<span class="kplay-badge ' + (ativo ? 'on' : 'off') + '">' + (ativo ? 'Ativa' : 'Inativa') + '</span>' +
+    '</div>' +
+    '<div class="kplay-item-actions">' +
+      '<button class="btn-outline" onclick="kplayOpenForm(\'' + row.id + '\')">Editar</button>' +
+      '<button class="btn-outline" onclick="kplayToggleActive(\'' + row.id + '\')">' + (ativo ? 'Desativar' : 'Ativar') + '</button>' +
+      '<button class="btn-outline kplay-danger" onclick="kplayDelete(\'' + row.id + '\')">Excluir</button>' +
+    '</div>' +
+  '</div>';
+}
+
+async function kplayToggleActive(id){
+  const row = KPLAY_ROWS.find(r => r.id === id);
+  if(!row) return;
+  try {
+    await kplayApi('update', { id: id, ativo: !(row.ativo === true) });
+    toast(row.ativo === true ? 'Cena desativada.' : 'Cena ativada.');
+    await kplayLoadList();
+  } catch(e){
+    toast(e.message || 'Erro ao atualizar.');
+  }
+}
+
+async function kplayDelete(id){
+  if(!confirm('Excluir esta pergunta? A imagem também será removida.')) return;
+  try {
+    await kplayApi('delete', { id: id });
+    toast('Pergunta excluída.');
+    await kplayLoadList();
+  } catch(e){
+    toast(e.message || 'Erro ao excluir.');
+  }
+}
+
+function kplayOpenForm(id){
+  const row = id ? KPLAY_ROWS.find(r => r.id === id) : null;
+  const isEdit = !!(row && row.id);
+
+  document.getElementById('kplay-form-title').textContent = isEdit ? 'Editar pergunta' : 'Nova pergunta';
+  document.getElementById('kplay-f-id').value = isEdit ? row.id : '';
+  document.getElementById('kplay-f-imagem').value = isEdit ? (row.imagem_url || '') : '';
+
+  const preview = document.getElementById('kplay-f-preview');
+  preview.src = isEdit ? (row.imagem_url || '') : '';
+  preview.style.opacity = isEdit && row.imagem_url ? '1' : '.35';
+
+  document.getElementById('kplay-f-titulo').value = isEdit ? (row.titulo_correto || '') : '';
+
+  const opts = isEdit && Array.isArray(row.opcoes) ? row.opcoes : ['', '', '', ''];
+  for(let i = 0; i < 4; i++){
+    document.getElementById('kplay-f-opt' + i).value = opts[i] || '';
+  }
+
+  let correct = 0;
+  if(isEdit){
+    const t = String(row.titulo_correto || '').trim().toLowerCase();
+    const idx = opts.findIndex(o => String(o || '').trim().toLowerCase() === t);
+    if(idx >= 0) correct = idx;
+  }
+  document.getElementById('kplay-f-correta').value = String(correct);
+  document.getElementById('kplay-f-ativo').value = isEdit && row.ativo === false ? '0' : '1';
+  document.getElementById('kplay-f-ordem').value = isEdit && row.ordem != null ? String(row.ordem) : '';
+  document.getElementById('kplay-f-file').value = '';
+  kplaySetMsg('kplay-f-upload-msg', '', '');
+  kplaySetMsg('kplay-form-msg', '', '');
+  document.getElementById('kplay-form-preview').innerHTML = '';
+  document.getElementById('kplay-form-overlay').classList.add('open');
+  setTimeout(() => document.getElementById('kplay-f-titulo').focus(), 80);
+}
+
+function kplayCloseForm(){
+  document.getElementById('kplay-form-overlay').classList.remove('open');
+}
+function kplayCloseFormIfBackdrop(e){
+  if(e.target.id === 'kplay-form-overlay') kplayCloseForm();
+}
+
+async function kplayHandleFile(input){
+  const file = input.files && input.files[0];
+  if(!file) return;
+  if(!file.type.startsWith('image/')){
+    kplaySetMsg('kplay-f-upload-msg', 'Envie apenas imagens.', 'err');
+    input.value = '';
+    return;
+  }
+  if(file.size > 6 * 1024 * 1024){
+    kplaySetMsg('kplay-f-upload-msg', 'A imagem deve ter no máximo 6 MB.', 'err');
+    input.value = '';
+    return;
+  }
+  const token = kplayGetToken();
+  if(!token){
+    kplaySetMsg('kplay-f-upload-msg', 'Faça login novamente.', 'err');
+    kplayShowGate();
+    return;
+  }
+  kplaySetMsg('kplay-f-upload-msg', 'Enviando imagem…', '');
+  try {
+    const fd = new FormData();
+    fd.append('file', file);
+    const res = await fetch(KPLAY_FUNCTIONS_URL + '?action=upload', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + token },
+      body: fd
+    });
+    const data = await res.json().catch(() => ({}));
+    if(res.status === 401){
+      kplaySetToken('');
+      kplayShowGate();
+      throw new Error('Sessão expirada.');
+    }
+    if(!res.ok || !data.url) throw new Error(data.error || 'Falha no upload.');
+    document.getElementById('kplay-f-imagem').value = data.url;
+    const preview = document.getElementById('kplay-f-preview');
+    preview.src = data.url;
+    preview.style.opacity = '1';
+    kplaySetMsg('kplay-f-upload-msg', 'Imagem enviada.', 'ok');
+  } catch(e){
+    kplaySetMsg('kplay-f-upload-msg', e.message || 'Falha no upload.', 'err');
+  }
+}
+
+function kplayPreviewForm(){
+  const titulo = (document.getElementById('kplay-f-titulo').value || '').trim();
+  const correct = parseInt(document.getElementById('kplay-f-correta').value, 10) || 0;
+  const imagem = (document.getElementById('kplay-f-imagem').value || '').trim();
+  const opts = [0,1,2,3].map(i => (document.getElementById('kplay-f-opt' + i).value || '').trim());
+
+  let html = '<div class="pf-title">Prévia da pergunta</div>';
+  html += '<div class="pf-q">De qual dorama é essa cena?</div>';
+  if(imagem){
+    html += '<img src="' + escapeAttr(imagem) + '" alt="" style="width:100%;max-height:220px;object-fit:cover;border-radius:8px;margin-bottom:12px;border:1px solid var(--border)">';
+  }
+  opts.forEach((o, i) => {
+    html += '<div class="pf-opt' + (i === correct ? ' correct' : '') + '"><strong>' + String.fromCharCode(65 + i) + '</strong><span>' + escapeHtml(o || '—') + '</span></div>';
+  });
+  if(!titulo) html += '<div class="kplay-hint" style="margin-top:8px">Informe o dorama correto.</div>';
+  document.getElementById('kplay-form-preview').innerHTML = html;
+}
+
+async function kplaySaveForm(){
+  const id = document.getElementById('kplay-f-id').value || '';
+  const titulo = (document.getElementById('kplay-f-titulo').value || '').trim();
+  const imagem = (document.getElementById('kplay-f-imagem').value || '').trim();
+  const opts = [0,1,2,3].map(i => (document.getElementById('kplay-f-opt' + i).value || '').trim());
+  let correct = parseInt(document.getElementById('kplay-f-correta').value, 10) || 0;
+  const ativo = document.getElementById('kplay-f-ativo').value !== '0';
+  const ordemRaw = document.getElementById('kplay-f-ordem').value;
+  const btn = document.getElementById('kplay-save-btn');
+
+  if(!titulo){ kplaySetMsg('kplay-form-msg', 'Informe o nome do dorama correto.', 'err'); return; }
+  if(!imagem){ kplaySetMsg('kplay-form-msg', 'Envie a imagem da cena.', 'err'); return; }
+  if(opts.some(o => !o)){ kplaySetMsg('kplay-form-msg', 'Preencha as 4 alternativas.', 'err'); return; }
+
+  const existingIdx = opts.findIndex(o => o.toLowerCase() === titulo.toLowerCase());
+  if(existingIdx >= 0){
+    correct = existingIdx;
+    document.getElementById('kplay-f-correta').value = String(correct);
+  } else {
+    opts[correct] = titulo;
+    document.getElementById('kplay-f-opt' + correct).value = titulo;
+  }
+
+  if(new Set(opts.map(o => o.toLowerCase())).size !== 4){
+    kplaySetMsg('kplay-form-msg', 'Alternativas repetidas. Deixe as 4 opções diferentes.', 'err');
+    return;
+  }
+
+  let ordem = null;
+  if(ordemRaw !== ''){
+    ordem = Number(ordemRaw);
+    if(Number.isNaN(ordem)){ kplaySetMsg('kplay-form-msg', 'A ordem precisa ser um número.', 'err'); return; }
+  }
+
+  const payload = {
+    titulo_correto: titulo,
+    imagem_url: imagem,
+    opcoes: opts,
+    ativo: ativo,
+    ordem: ordem
+  };
+  if(id) payload.id = id;
+
+  btn.disabled = true;
+  kplaySetMsg('kplay-form-msg', 'Salvando…', '');
+  try {
+    await kplayApi(id ? 'update' : 'create', payload);
+    toast(id ? 'Pergunta atualizada.' : 'Pergunta criada.');
+    kplayCloseForm();
+    await kplayLoadList();
+  } catch(e){
+    kplaySetMsg('kplay-form-msg', e.message || 'Erro ao salvar.', 'err');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function kplayInitFromHash(){
+  const h = (location.hash || '').replace(/^#/, '').split('/')[0];
+  if(h !== 'kplay-admin') return;
+  const page = document.getElementById('page-kplay-admin');
+  if(page && page.classList.contains('active')) renderKplayAdmin();
+}
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', kplayInitFromHash);
+} else {
+  kplayInitFromHash();
+}
 </script>
 
 <!-- RÁDIO K-DRAMA - RODAPÉ -->
