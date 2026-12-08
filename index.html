@@ -9440,6 +9440,10 @@ async function ostLetraSalvar() {
 
 
 // ── INIT ──────────────────────────────────────────────────
+// Variáveis do calendário de aniversários (antes do init para evitar TDZ)
+let _bdayMes = new Date().getMonth();
+let _bdayAno = new Date().getFullYear();
+
 async function initApp() {
   parseHash();         // abre a página imediatamente
   await loadAllData(); // carrega dados em paralelo
@@ -9710,9 +9714,6 @@ async function faBuscarFilmografiaMDL(){
 }
 
 // ── CALENDÁRIO DE ANIVERSÁRIOS ──────────────────────────────
-let _bdayMes = new Date().getMonth();
-let _bdayAno = new Date().getFullYear();
-
 const MESES_PT = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho',
                   'Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 
