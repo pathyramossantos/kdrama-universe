@@ -1068,6 +1068,176 @@ select.filter-select:focus{border-color:var(--gold-dim)}
 .ost-letra-actions{display:flex;gap:8px;margin-top:10px;align-items:center}
 .ost-letra-save-status{font-size:.75rem;color:var(--text3);font-style:italic}
 
+/* ================= PLAY UNIVERSE (quiz integrado) ================= */
+#page-play{--green:#4cc98a}
+#page-play #play{max-width:800px;margin:0 auto;padding:48px 20px 120px}
+#page-play .view{display:none}
+#page-play .view.active{display:block}
+
+/* HERO */
+#page-play .quiz-hero{text-align:center;margin-bottom:36px;animation:fadeUp .6s ease both}
+#page-play .hero-kr{font-family:'Noto Serif KR',serif;font-size:.85rem;color:var(--gold);letter-spacing:.3em;
+  text-transform:uppercase;margin-bottom:14px;opacity:.7}
+#page-play .hero-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5.5vw,3rem);font-weight:700;
+  line-height:1.12;color:var(--text);margin:0}
+#page-play .hero-title em{font-style:italic;color:var(--gold);display:block}
+#page-play .hero-sub{margin:16px auto 0;color:var(--text2);font-size:clamp(.9rem,2vw,1.02rem);font-weight:300;max-width:520px;line-height:1.6}
+#page-play .hero-line{display:flex;align-items:center;gap:12px;margin:24px auto 0;max-width:320px}
+#page-play .hero-line::before,#page-play .hero-line::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,var(--gold-dim),transparent)}
+#page-play .hero-line span{color:var(--gold);font-size:.65rem;letter-spacing:.3em}
+
+/* HUB */
+#page-play .games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;animation:fadeUp .6s .1s ease both}
+#page-play .game-card{position:relative;text-align:left;background:linear-gradient(180deg,var(--bg2),var(--bg3));
+  border:1px solid var(--border);border-radius:var(--card-r);padding:26px;overflow:hidden;
+  transition:transform .3s cubic-bezier(.34,1.4,.64,1),box-shadow .3s ease,border-color .3s;display:flex;flex-direction:column;gap:10px}
+#page-play .game-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent);opacity:0;transition:opacity .3s}
+#page-play .game-card:hover{transform:translateY(-5px);border-color:var(--gold-dim);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+#page-play .game-card:hover::before{opacity:1}
+#page-play .game-emoji{font-size:2.4rem;line-height:1;margin-bottom:4px}
+#page-play .game-title{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;color:var(--text);line-height:1.2}
+#page-play .game-desc{font-size:.9rem;color:var(--text2);line-height:1.65;flex:1}
+#page-play .game-cta{display:inline-flex;align-items:center;gap:8px;margin-top:8px;color:var(--gold);font-size:.85rem;font-weight:600;letter-spacing:.02em}
+#page-play .game-cta .arrow{transition:transform .3s}
+#page-play .game-card:hover .game-cta .arrow{transform:translateX(4px)}
+#page-play .game-card.soon{opacity:.55;pointer-events:none}
+#page-play .game-badge{position:absolute;top:14px;right:14px;font-size:.62rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--text3);border:1px solid var(--border);padding:3px 9px;border-radius:20px}
+
+/* BACK */
+#page-play .back-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:8px;
+  background:var(--surface);border:1px solid var(--border);color:var(--text2);font-size:.8rem;font-weight:500;
+  transition:var(--transition);margin-bottom:26px}
+#page-play .back-btn:hover{color:var(--gold);border-color:var(--gold-dim)}
+#page-play .quiz-hero.small{margin-bottom:28px}
+#page-play .quiz-hero.small .hero-title{font-size:clamp(1.6rem,4.5vw,2.2rem)}
+#page-play .quiz-hero.small .hero-sub{margin-top:10px;font-size:.92rem}
+
+/* PROGRESS */
+#page-play .progress-wrap{margin-bottom:20px}
+#page-play .progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;
+  font-size:.75rem;color:var(--text2);letter-spacing:.05em}
+#page-play .progress-top strong{color:var(--gold);font-weight:600}
+#page-play .progress-track{height:6px;background:var(--surface);border-radius:99px;overflow:hidden;border:1px solid var(--border)}
+#page-play .progress-fill{height:100%;width:0%;border-radius:99px;
+  background:linear-gradient(90deg,var(--gold-dim),var(--gold),var(--gold2));
+  transition:width .45s cubic-bezier(.4,0,.2,1)}
+
+/* CARD GENERIC */
+#page-play .quiz-card{background:linear-gradient(180deg,var(--bg2),var(--bg3));border:1px solid var(--border);
+  border-radius:var(--card-r);padding:clamp(22px,4vw,38px);
+  box-shadow:0 24px 70px rgba(0,0,0,.45);animation:fadeUp .5s ease both;position:relative;overflow:hidden}
+#page-play .quiz-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold-dim),transparent)}
+
+/* PERSONALITY */
+#page-play .q-number{font-family:'Noto Serif KR',serif;font-size:.75rem;color:var(--gold);letter-spacing:.25em;opacity:.75;margin-bottom:12px}
+#page-play .q-text{font-family:'Playfair Display',serif;font-size:clamp(1.25rem,3vw,1.6rem);font-weight:600;
+  line-height:1.3;color:var(--text);margin-bottom:24px}
+#page-play .options{display:flex;flex-direction:column;gap:12px}
+#page-play .option{display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+  padding:16px 18px;border-radius:12px;background:var(--surface);
+  border:1px solid var(--border);color:var(--text);font-size:.95rem;line-height:1.4;
+  transition:var(--transition);position:relative;overflow:hidden}
+#page-play .option:hover{border-color:var(--gold-dim);background:var(--surface2);transform:translateX(4px)}
+#page-play .option:disabled{pointer-events:none;opacity:.55}
+#page-play .option.picked{border-color:var(--gold);background:var(--gold-glow);opacity:1}
+#page-play .opt-key{flex-shrink:0;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-weight:600;font-size:.85rem;color:var(--gold);border:1px solid var(--gold-dim);
+  background:var(--gold-glow);transition:var(--transition)}
+#page-play .option:hover .opt-key,#page-play .option.picked .opt-key{background:var(--gold);color:#0a0a0c;border-color:var(--gold)}
+
+/* RESULT */
+#page-play .result{text-align:center}
+#page-play .result-kicker{font-family:'Noto Serif KR',serif;font-size:.8rem;color:var(--gold);letter-spacing:.28em;
+  text-transform:uppercase;opacity:.8;margin-bottom:16px}
+#page-play .result-emoji{font-size:3rem;line-height:1;margin-bottom:14px;filter:drop-shadow(0 6px 18px rgba(201,168,76,.35))}
+#page-play .result-title{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:700;color:var(--gold);line-height:1.15}
+#page-play .result-kr{font-family:'Noto Serif KR',serif;font-size:.95rem;color:var(--text2);letter-spacing:.08em;margin-top:6px}
+#page-play .result-desc{max-width:540px;margin:18px auto 0;color:var(--text2);font-size:.98rem;line-height:1.75}
+#page-play .result-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+#page-play .result-tag{padding:5px 14px;border-radius:20px;font-size:.75rem;color:var(--gold);
+  background:var(--gold-glow);border:1px solid var(--border)}
+#page-play .result-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+
+/* BUTTONS */
+#page-play .btn{padding:13px 28px;border-radius:10px;font-size:.9rem;font-weight:600;letter-spacing:.02em;transition:var(--transition)}
+#page-play .btn-primary{background:var(--gold);color:#0a0a0c;box-shadow:0 10px 30px rgba(201,168,76,.25)}
+#page-play .btn-primary:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 14px 36px rgba(201,168,76,.35)}
+#page-play .btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+#page-play .btn-ghost:hover{color:var(--gold);border-color:var(--gold-dim);background:var(--gold-glow)}
+
+/* SCORE BARS */
+#page-play .score-bar{margin:28px auto 0;max-width:440px;text-align:left}
+#page-play .score-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:.8rem;color:var(--text2)}
+#page-play .score-row .lbl{width:120px;flex-shrink:0;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#page-play .score-row .track{flex:1;height:7px;background:var(--surface);border-radius:99px;overflow:hidden;border:1px solid var(--border)}
+#page-play .score-row .fill{height:100%;background:linear-gradient(90deg,var(--gold-dim),var(--gold));border-radius:99px;transition:width .8s ease}
+#page-play .score-row .pct{width:34px;text-align:right;color:var(--gold);font-weight:600;flex-shrink:0}
+
+/* SCENE GAME */
+#page-play .game-entry{text-align:center;padding:14px 4px 6px}
+#page-play .entry-emoji{font-size:3rem;line-height:1;margin-bottom:14px;filter:drop-shadow(0 6px 18px rgba(201,168,76,.3))}
+#page-play .entry-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,4.5vw,2.2rem);font-weight:700;color:var(--text);line-height:1.15}
+#page-play .entry-desc{max-width:460px;margin:14px auto 0;color:var(--text2);font-size:.96rem;line-height:1.7}
+#page-play .entry-count{display:inline-block;margin-top:18px;font-size:.76rem;color:var(--gold);letter-spacing:.05em;
+  background:var(--gold-glow);border:1px solid var(--border);padding:6px 14px;border-radius:20px}
+#page-play .entry-actions{margin-top:26px}
+
+#page-play .scene-frame{position:relative;width:100%;background:#000;border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;margin-bottom:20px;display:flex;align-items:center;justify-content:center;
+  min-height:180px;max-height:56vh}
+#page-play .scene-img{width:100%;max-height:56vh;object-fit:contain;display:block;background:#000}
+#page-play .scene-img.error{display:none}
+#page-play .scene-img-error{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;text-align:center;padding:24px;background:linear-gradient(180deg,var(--bg2),var(--bg3))}
+#page-play .scene-img-error.show{display:flex}
+#page-play .scene-img-error p{color:var(--text2);font-size:.86rem;line-height:1.5;max-width:300px}
+#page-play .err-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#page-play .err-actions .btn{padding:9px 18px;font-size:.8rem}
+
+#page-play .scene-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#page-play .scene-opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  padding:15px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--border);
+  color:var(--text);font-size:.92rem;line-height:1.35;transition:var(--transition)}
+#page-play .scene-opt:hover:not(:disabled){border-color:var(--gold-dim);background:var(--surface2);transform:translateY(-2px)}
+#page-play .scene-opt:disabled{cursor:default}
+#page-play .scene-opt .opt-key{flex-shrink:0}
+#page-play .scene-opt.correct{border-color:var(--green);background:rgba(76,201,138,.14);color:var(--text)}
+#page-play .scene-opt.correct .opt-key{background:var(--green);border-color:var(--green);color:#04140c}
+#page-play .scene-opt.wrong{border-color:var(--red);background:rgba(201,76,76,.14)}
+#page-play .scene-opt.wrong .opt-key{background:var(--red);border-color:var(--red);color:#fff}
+#page-play .scene-opt.dim{opacity:.45}
+
+#page-play .scene-feedback{margin-top:18px;font-size:.92rem;line-height:1.6;min-height:0}
+#page-play .scene-feedback:empty{display:none}
+#page-play .fb-title{font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+#page-play .fb-ok .fb-title{color:var(--green)}
+#page-play .fb-no .fb-title{color:var(--red)}
+#page-play .fb-sub{color:var(--text2)}
+#page-play .fb-sub strong{color:var(--text)}
+#page-play .scene-nav{margin-top:20px;display:flex;justify-content:flex-end}
+
+#page-play .final-stats{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:26px 0 4px}
+#page-play .final-stat{flex:1;min-width:110px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 12px}
+#page-play .final-stat .num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--gold);line-height:1}
+#page-play .final-stat .lbl{font-size:.68rem;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-top:6px}
+#page-play .final-pct{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:700;color:var(--gold);line-height:1;margin-top:22px}
+#page-play .final-msg{color:var(--text2);font-size:1rem;margin-top:10px;line-height:1.6;max-width:480px;margin-left:auto;margin-right:auto}
+
+#page-play .foot-note{margin-top:38px;text-align:center;font-size:.78rem;color:var(--text3);line-height:1.7}
+
+@media(max-width:560px){
+  #page-play .scene-options{grid-template-columns:1fr}
+  #page-play .scene-frame{max-height:48vh}
+  #page-play .scene-img{max-height:48vh}
+  #page-play .q-text{margin-bottom:20px}
+  #page-play .option{padding:14px;font-size:.9rem;gap:12px}
+  #page-play .result-actions,#page-play .entry-actions{flex-direction:column}
+  #page-play .result-actions .btn,#page-play .entry-actions .btn{width:100%}
+  #page-play .score-row .lbl{width:88px}
+}
+
 </style>
 </head>
 <body>
@@ -1080,7 +1250,7 @@ select.filter-select:focus{border-color:var(--gold-dim)}
     <a data-page="atores" onclick="navigate('atores')">Atores</a>
     <a data-page="direcao" onclick="navigate('direcao')" id="nav-direcao" style="display:none">Direção</a>
     <a data-page="blog" onclick="navigate('blog')">Blog</a>
-    <a href="quiz-doramas.html">Play Universe</a>
+    <a data-page="play" onclick="navigate('play')">Play Universe</a>
     <a onclick="abrirModalApoio()" style="cursor:pointer">💛 Apoie</a>
     <a data-page="config" onclick="navigate('config')" id="nav-config">Configurações</a>
     <a onclick="isOwner() ? fazerLogout() : abrirLoginAdmin()" id="nav-admin" style="cursor:pointer" title="Admin">🔑</a>
@@ -2108,6 +2278,7 @@ function navigate(page, id) {
   if (pageAlias === 'ost-detail' && id)         renderOstPage(id);
   if (pageAlias === 'post' && id)               renderPost(id);
   if (pageAlias === 'direcao')                  renderDirecao();
+  if (pageAlias === 'play' && typeof renderPlay === 'function') renderPlay(id);
   if (pageAlias === 'agencias')                 renderAgencias();
   if (pageAlias === 'diretor' && id)            renderDiretor(id);
   if (pageAlias === 'config') {
@@ -9502,6 +9673,84 @@ function cardContextMenu(e, page, id) {
       <button class="btn-gold" onclick="bfSalvar()">Salvar Post</button>
     </div>
   </div>
+
+  <!-- ================= PLAY UNIVERSE (quiz) ================= -->
+  <div class="page" id="page-play">
+    <main id="play">
+
+      <!-- HUB -->
+      <section class="view active" id="view-hub">
+        <header class="quiz-hero">
+          <div class="hero-kr">놀이 · K-Play</div>
+          <h1 class="hero-title">Play <em>Universe</em></h1>
+          <p class="hero-sub">Joguinhos para fãs de K-Drama: descubra seu dorama ideal, teste sua memória e se divirta.</p>
+          <div class="hero-line"><span>✦ ✦ ✦</span></div>
+        </header>
+
+        <div class="games-grid">
+          <button class="game-card" onclick="openPersonality()">
+            <div class="game-emoji">🌷</div>
+            <div class="game-title">Qual dorama combina com você?</div>
+            <div class="game-desc">Responda 8 perguntas sobre a sua personalidade e descubra qual dorama tem tudo a ver com você.</div>
+            <span class="game-cta">Jogar <span class="arrow">→</span></span>
+          </button>
+
+          <button class="game-card" onclick="openSceneGame()">
+            <div class="game-emoji">🎬</div>
+            <div class="game-title">De qual dorama é essa cena?</div>
+            <div class="game-desc">Olhe a cena e escolha entre quatro títulos qual produção aparece na imagem. Será que você reconhece?</div>
+            <span class="game-cta">Jogar <span class="arrow">→</span></span>
+          </button>
+
+          <div class="game-card soon">
+            <span class="game-badge">Em breve</span>
+            <div class="game-emoji">🎲</div>
+            <div class="game-title">Mais brincadeiras</div>
+            <div class="game-desc">Novos jogos chegando em breve. Volte sempre ao Play Universe.</div>
+            <span class="game-cta">Em breve</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PERSONALITY -->
+      <section class="view" id="view-personality">
+        <button class="back-btn" onclick="showView('hub')">← Play Universe</button>
+        <header class="quiz-hero small">
+          <div class="hero-kr">퀴즈 · Personalidade</div>
+          <h1 class="hero-title">Qual dorama <em>combina com você?</em></h1>
+          <p class="hero-sub">Responda 8 perguntas rápidas e descubra o dorama que tem tudo a ver com a sua personalidade.</p>
+        </header>
+
+        <div class="progress-wrap">
+          <div class="progress-top">
+            <span>Pergunta <strong id="p-cur">1</strong> de <strong id="p-total">8</strong></span>
+            <span id="p-pct">0%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="p-fill"></div></div>
+        </div>
+
+        <section class="quiz-card" id="p-card">
+          <div id="p-body"></div>
+        </section>
+      </section>
+
+      <!-- SCENE GAME -->
+      <section class="view" id="view-scene">
+        <button class="back-btn" onclick="showView('hub')">← Play Universe</button>
+        <header class="quiz-hero small">
+          <div class="hero-kr">게임 · Cena</div>
+          <h1 class="hero-title">De qual dorama <em>é essa cena?</em></h1>
+        </header>
+
+        <section class="quiz-card" id="scene-card">
+          <div id="scene-body"></div>
+        </section>
+      </section>
+
+      <p class="foot-note">Feito para fãs de K-Drama ✨<br>Sem cadastro, sem enrolação — só diversão.</p>
+
+    </main>
+  </div>
 </div>
 
 
@@ -9569,6 +9818,450 @@ function cardContextMenu(e, page, id) {
     </div>
   </div>
 </div>
+
+<script src="scenes-data.js"></script>
+<script>
+/* ============================================================
+   PLAY UNIVERSE — JOGOS (integrado ao index, rádio continua)
+   ============================================================ */
+function renderPlay(sub){
+  if(sub === 'cena' || sub === 'scene') openSceneGame();
+  else if(sub === 'personalidade' || sub === 'quiz') openPersonality();
+  else showView('hub');
+}
+
+function showView(name){
+  document.querySelectorAll('#page-play .view').forEach(v => v.classList.remove('active'));
+  const el = document.getElementById('view-' + name);
+  if(el) el.classList.add('active');
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+function openPersonality(){
+  showView('personality');
+  restartPersonality();
+}
+
+function openSceneGame(){
+  showView('scene');
+  renderSceneEntry();
+}
+
+/* ============================================================
+   JOGO 1 — PERSONALIDADE
+   ============================================================ */
+const QUESTIONS = [
+  { q:"Que tipo de noite é perfeita pra você?", options:[
+    {text:"Maratona romântica agarrada num cobertor", t:"romance"},
+    {text:"Um suspense que me deixa sem respirar", t:"adrenaline"},
+    {text:"Algo leve, pra rir e relaxar sem pensar", t:"cozy"},
+    {text:"Uma história que me faz chorar e refletir", t:"emotional"} ]},
+  { q:"O que mais te atrai num personagem?", options:[
+    {text:"Um romance intenso, daqueles de destino", t:"romance"},
+    {text:"Carisma de sobra e planos ousados", t:"ambitious"},
+    {text:"Um coração enorme, mesmo meio desastrado", t:"cozy"},
+    {text:"Um passado misterioso e sobrenatural", t:"fantasy"} ]},
+  { q:"Escolha um cenário:", options:[
+    {text:"Seul moderna, cheia de luzes e ambição", t:"ambitious"},
+    {text:"Uma Coreia antiga, de reis e mistérios", t:"fantasy"},
+    {text:"Uma vila simples e nostálgica dos anos 80/90", t:"cozy"},
+    {text:"Uma cidade grande, cheia de segredos e poder", t:"adrenaline"} ]},
+  { q:"Qual trilha sonora combina com você?", options:[
+    {text:"Baladas que fazem o coração apertar", t:"romance"},
+    {text:"Música épica de tirar o fôlego", t:"adrenaline"},
+    {text:"Canções nostálgicas que dão aquele quentinho", t:"cozy"},
+    {text:"Sons misteriosos e etéreos", t:"fantasy"} ]},
+  { q:"Como você lida com um problema?", options:[
+    {text:"Choro, processo e sigo mais forte", t:"emotional"},
+    {text:"Faço um plano milimétrico e vou com tudo", t:"ambitious"},
+    {text:"Chamo os amigos e a gente resolve junto", t:"cozy"},
+    {text:"Encaro de frente, sem medo de brigar", t:"adrenaline"} ]},
+  { q:"Que final te satisfaz mais?", options:[
+    {text:"Um beijo debaixo de chuva", t:"romance"},
+    {text:"A vingança sendo servida bem gelada", t:"adrenaline"},
+    {text:"Todo mundo reunido, feliz e em paz", t:"cozy"},
+    {text:"Um sacrifício que muda tudo", t:"emotional"} ]},
+  { q:"Qual 'trope' você não resiste?", options:[
+    {text:"Inimigos que viram amores", t:"romance"},
+    {text:"Herói que virou CEO por vingança", t:"ambitious"},
+    {text:"Amizade de infância que atravessa o tempo", t:"cozy"},
+    {text:"Seres sobrenaturais e maldições", t:"fantasy"} ]},
+  { q:"Se sua vida fosse um dorama, seria:", options:[
+    {text:"Um romance impossível e apaixonante", t:"romance"},
+    {text:"Uma jornada de superação e sucesso", t:"ambitious"},
+    {text:"Uma comédia do dia a dia com amigos", t:"cozy"},
+    {text:"Um drama forte sobre perdas e recomeços", t:"emotional"} ]}
+];
+
+const RESULTS = {
+  romance:{emoji:"🌷",title:"Crash Landing on You",kr:"사랑의 불시착",tags:["Romance","Destino","Coração quentinho"],
+    desc:"Você vive por um grande amor — daqueles que atravessam fronteiras, tempestades e até continentes. Sensível, leal e apaixonado, seu coração acredita no destino e nos finais de tirar o fôlego. Um dorama romântico intenso é a sua cara."},
+  adrenaline:{emoji:"🔥",title:"Vincenzo",kr:"빈센조",tags:["Ação","Humor","Vingança"],
+    desc:"Você tem energia de sobra, opinião forte e zero paciência pra injustiça. Carismático e estratégico, gosta de uma boa dose de ação com humor afiado. Seu dorama ideal tem reviravoltas, tiradas geniais e justiça sendo servida com estilo."},
+  cozy:{emoji:"🍜",title:"Reply 1988",kr:"응답하라 1988",tags:["Amizade","Nostalgia","Slice of life"],
+    desc:"Você valoriza as pequenas coisas: os amigos de sempre, uma refeição em família e as memórias que aquecem o peito. Seu dorama ideal é leve, cheio de afeto e daquele aconchego que faz a gente sorrir sem perceber."},
+  emotional:{emoji:"🌧️",title:"My Mister",kr:"나의 아저씨",tags:["Drama","Emoção","Recomeços"],
+    desc:"Você sente tudo fundo e não tem medo de encarar a vida como ela é. Suas histórias favoritas têm peso, verdade e catarse — aquelas que fazem chorar e sair transformado. Um drama humano e profundo é exatamente o seu tipo."},
+  fantasy:{emoji:"✨",title:"Goblin",kr:"도깨비",tags:["Fantasia","Destino","Romance sobrenatural"],
+    desc:"Você tem um lado sonhador e acredita em magia, destino e histórias que vão além do real. Seu dorama ideal mistura fantasia, romance e um toque de melancolia — daqueles que ficam na memória por muito tempo."},
+  ambitious:{emoji:"💼",title:"Itaewon Class",kr:"이태원 클라쓰",tags:["Superação","Ambição","Justiça"],
+    desc:"Você tem garra, visão e não abaixa a cabeça diante dos obstáculos. Gosta de histórias de superação, justiça e gente que constrói o próprio caminho. Seu dorama ideal é inspirador, intenso e cheio de atitude."}
+};
+const TRAIT_LABELS = { romance:"Romance", adrenaline:"Ação", cozy:"Aconchego", emotional:"Emoção", fantasy:"Fantasia", ambitious:"Ambição" };
+
+let pIdx = 0;
+let pScores = null;
+const pBody = document.getElementById('p-body');
+const pCard = document.getElementById('p-card');
+document.getElementById('p-total').textContent = QUESTIONS.length;
+
+function restartPersonality(){
+  pIdx = 0;
+  pScores = { romance:0, adrenaline:0, cozy:0, emotional:0, fantasy:0, ambitious:0 };
+  renderPQuestion();
+}
+
+function renderPQuestion(){
+  const q = QUESTIONS[pIdx];
+  const pct = Math.round((pIdx / QUESTIONS.length) * 100);
+  document.getElementById('p-fill').style.width = pct + '%';
+  document.getElementById('p-pct').textContent = pct + '%';
+  document.getElementById('p-cur').textContent = Math.min(pIdx + 1, QUESTIONS.length);
+
+  pBody.innerHTML = `
+    <div class="q-number">Pergunta ${pIdx + 1}</div>
+    <h2 class="q-text">${q.q}</h2>
+    <div class="options">
+      ${q.options.map((o,i)=>`
+        <button class="option" data-t="${o.t}">
+          <span class="opt-key">${String.fromCharCode(65+i)}</span>
+          <span>${o.text}</span>
+        </button>`).join('')}
+    </div>`;
+
+  pBody.querySelectorAll('.option').forEach(b => b.addEventListener('click', () => pickP(b)));
+  pCard.style.animation = 'none'; void pCard.offsetWidth; pCard.style.animation = 'fadeUp .45s ease both';
+}
+
+function pickP(btn){
+  if(btn.disabled) return;
+  pScores[btn.dataset.t]++;
+  pBody.querySelectorAll('.option').forEach(b => b.disabled = true);
+  btn.classList.add('picked');
+  setTimeout(() => {
+    pIdx++;
+    if(pIdx < QUESTIONS.length) renderPQuestion();
+    else renderPResult();
+  }, 300);
+}
+
+function renderPResult(){
+  document.getElementById('p-fill').style.width = '100%';
+  document.getElementById('p-pct').textContent = '100%';
+  document.getElementById('p-cur').textContent = QUESTIONS.length;
+
+  let winner = 'romance';
+  Object.keys(pScores).forEach(k => { if(pScores[k] > pScores[winner]) winner = k; });
+  const r = RESULTS[winner];
+  const total = Object.values(pScores).reduce((a,b)=>a+b,0) || 1;
+  const bars = Object.keys(pScores).sort((a,b)=>pScores[b]-pScores[a]).filter(k=>pScores[k]>0).map(k=>{
+    const pct = Math.round((pScores[k]/total)*100);
+    return `<div class="score-row"><span class="lbl">${TRAIT_LABELS[k]}</span>
+      <span class="track"><span class="fill" style="width:${pct}%"></span></span>
+      <span class="pct">${pct}%</span></div>`;
+  }).join('');
+
+  pBody.innerHTML = `
+    <div class="result">
+      <div class="result-kicker">Seu resultado</div>
+      <div class="result-emoji">${r.emoji}</div>
+      <h2 class="result-title">${r.title}</h2>
+      <div class="result-kr">${r.kr}</div>
+      <p class="result-desc">${r.desc}</p>
+      <div class="result-tags">${r.tags.map(t=>`<span class="result-tag">${t}</span>`).join('')}</div>
+      <div class="score-bar">${bars}</div>
+      <div class="result-actions">
+        <button class="btn btn-primary" onclick="restartPersonality()">Refazer o quiz ↻</button>
+        <button class="btn btn-ghost" onclick="shareGeneric('Meu resultado no quiz de K-Drama do KDrama Universe: ${r.title}! Descobre você também 👉')">Compartilhar ↗</button>
+      </div>
+    </div>`;
+
+  requestAnimationFrame(() => {
+    document.querySelectorAll('#p-body .score-row .fill').forEach(f => {
+      const w = f.style.width; f.style.width = '0%';
+      setTimeout(()=>{ f.style.width = w; }, 60);
+    });
+  });
+  pCard.style.animation = 'none'; void pCard.offsetWidth; pCard.style.animation = 'fadeUp .5s ease both';
+}
+
+/* ============================================================
+   JOGO 2 — DE QUAL DORAMA É ESSA CENA?
+   ============================================================ */
+const SCENES = (window.DRAMA_SCENES || []).filter(s => s && s.title && s.image);
+const SCENE_PER_MATCH = 10;
+
+let sc = null;
+let scLocked = false;
+
+const scBody = document.getElementById('scene-body');
+const scCard = document.getElementById('scene-card');
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+function renderSceneEntry(){
+  const n = Math.min(SCENE_PER_MATCH, SCENES.length);
+  if(SCENES.length < 4){
+    scBody.innerHTML = `<div class="game-entry">
+      <div class="entry-emoji">🎬</div>
+      <h2 class="entry-title">De qual dorama é essa cena?</h2>
+      <p class="entry-desc">Ainda não há cenas suficientes cadastradas para montar uma partida. Volte em breve!</p>
+      <div class="entry-actions"><button class="btn btn-ghost" onclick="showView('hub')">← Voltar ao Play Universe</button></div>
+    </div>`;
+    return;
+  }
+  scBody.innerHTML = `
+    <div class="game-entry">
+      <div class="entry-emoji">🎬</div>
+      <h2 class="entry-title">De qual dorama é essa cena?</h2>
+      <p class="entry-desc">Será que você reconhece seus doramas favoritos só por uma cena? Observe a imagem e escolha o título certo.</p>
+      <div class="entry-count">${n} perguntas por partida</div>
+      <div class="entry-actions">
+        <button class="btn btn-primary" id="scene-start">Começar a jogar</button>
+      </div>
+    </div>`;
+  document.getElementById('scene-start').addEventListener('click', startSceneGame);
+}
+
+function startSceneGame(){
+  const pool = shuffle(SCENES);
+  const chosen = pool.slice(0, SCENE_PER_MATCH);
+  const allTitles = [...new Set(SCENES.map(s => s.title))];
+  const rounds = [];
+
+  for(const item of chosen){
+    const others = allTitles.filter(t => t !== item.title);
+    if(others.length < 3) continue;
+    const distractors = shuffle(others).slice(0,3);
+    const options = shuffle([item.title, ...distractors]);
+    rounds.push({ id:item.id, title:item.title, image:item.image, options });
+  }
+
+  if(rounds.length === 0){
+    scBody.innerHTML = `<div class="game-entry">
+      <div class="entry-emoji">🎬</div>
+      <h2 class="entry-title">Não foi possível montar a partida</h2>
+      <p class="entry-desc">Faltam dados válidos para gerar as perguntas.</p>
+      <div class="entry-actions"><button class="btn btn-ghost" onclick="showView('hub')">← Voltar ao Play Universe</button></div>
+    </div>`;
+    return;
+  }
+
+  sc = { rounds, idx:0, score:0, correct:0, wrong:0, answered:0 };
+  scLocked = false;
+  renderSceneQuestion();
+}
+
+function renderSceneQuestion(){
+  if(!sc) return;
+  const round = sc.rounds[sc.idx];
+  const pct = Math.round((sc.idx / sc.rounds.length) * 100);
+
+  scBody.innerHTML = `
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span>Pergunta <strong>${sc.idx+1}</strong> de <strong>${sc.rounds.length}</strong></span>
+        <span><strong>${sc.score}</strong> pts</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+    </div>
+
+    <div class="scene-frame">
+      <img class="scene-img" id="scene-img" src="${round.image}"
+           alt="Cena de um dorama para adivinhar o título"
+           onerror="sceneImgError(this)" onload="sceneImgOk(this)" loading="lazy">
+      <div class="scene-img-error" id="scene-img-error">
+        <p>A imagem não carregou. Você pode tentar de novo ou pular esta pergunta.</p>
+        <div class="err-actions">
+          <button class="btn btn-ghost" onclick="retrySceneImg()">Tentar novamente</button>
+          <button class="btn btn-ghost" onclick="skipScene()">Pular pergunta</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene-options" id="scene-options">
+      ${round.options.map((t,i)=>`
+        <button class="scene-opt" data-title="${escapeAttr(t)}">
+          <span class="opt-key">${String.fromCharCode(65+i)}</span>
+          <span>${escapeHtml(t)}</span>
+        </button>`).join('')}
+    </div>
+
+    <div class="scene-feedback" id="scene-feedback" aria-live="polite"></div>
+    <div class="scene-nav" id="scene-nav"></div>
+  `;
+
+  scLocked = false;
+  const opts = scBody.querySelectorAll('.scene-opt');
+  opts.forEach(b => b.addEventListener('click', () => answerScene(b, round)));
+  scCard.style.animation = 'none'; void scCard.offsetWidth; scCard.style.animation = 'fadeUp .45s ease both';
+}
+
+function answerScene(btn, round){
+  if(scLocked) return;
+  scLocked = true;
+  const chosenTitle = btn.dataset.title;
+  const isCorrect = chosenTitle === round.title;
+  const opts = scBody.querySelectorAll('.scene-opt');
+  opts.forEach(b => { b.disabled = true; if(b !== btn) b.classList.add('dim'); });
+
+  if(isCorrect){
+    btn.classList.remove('dim'); btn.classList.add('correct');
+    sc.score += 10; sc.correct++;
+  } else {
+    btn.classList.remove('dim'); btn.classList.add('wrong');
+    opts.forEach(b => { if(b.dataset.title === round.title){ b.classList.remove('dim'); b.classList.add('correct'); } });
+    sc.wrong++;
+  }
+  sc.answered++;
+
+  const fb = document.getElementById('scene-feedback');
+  fb.innerHTML = isCorrect
+    ? `<div class="fb-ok"><div class="fb-title">✓ Acertou!</div><div class="fb-sub">Era <strong>${escapeHtml(round.title)}</strong>. +10 pontos</div></div>`
+    : `<div class="fb-no"><div class="fb-title">✗ Quase!</div><div class="fb-sub">A resposta certa era <strong>${escapeHtml(round.title)}</strong>.</div></div>`;
+
+  const nav = document.getElementById('scene-nav');
+  const last = sc.idx >= sc.rounds.length - 1;
+  nav.innerHTML = `<button class="btn btn-primary" id="scene-next">${last ? 'Ver resultado' : 'Próxima pergunta'} →</button>`;
+  document.getElementById('scene-next').addEventListener('click', nextScene);
+  document.getElementById('scene-next').focus();
+}
+
+function nextScene(){
+  if(!sc) return;
+  sc.idx++;
+  scLocked = false;
+  if(sc.idx < sc.rounds.length) renderSceneQuestion();
+  else renderSceneResult();
+}
+
+function sceneImgError(img){
+  img.classList.add('error');
+  const box = document.getElementById('scene-img-error');
+  if(box) box.classList.add('show');
+  scBody.querySelectorAll('.scene-opt').forEach(b => b.disabled = true);
+}
+function sceneImgOk(img){
+  img.classList.remove('error');
+  const box = document.getElementById('scene-img-error');
+  if(box) box.classList.remove('show');
+  if(!scLocked) scBody.querySelectorAll('.scene-opt').forEach(b => b.disabled = false);
+}
+function retrySceneImg(){
+  const img = document.getElementById('scene-img');
+  if(!img) return;
+  const base = img.getAttribute('src').split('?')[0];
+  const box = document.getElementById('scene-img-error');
+  if(box) box.classList.remove('show');
+  img.classList.remove('error');
+  img.src = base + '?r=' + Date.now();
+}
+function skipScene(){
+  sc.idx++;
+  scLocked = false;
+  if(sc.idx < sc.rounds.length) renderSceneQuestion();
+  else renderSceneResult();
+}
+
+function renderSceneResult(){
+  const pct = sc.answered ? Math.round((sc.correct / sc.answered) * 100) : 0;
+  let msg;
+  if(pct >= 90) msg = "Você é uma verdadeira enciclopédia dos doramas!";
+  else if(pct >= 70) msg = "Doramazeira de respeito!";
+  else if(pct >= 40) msg = "Você conhece bastante coisa, mas ainda tem cenas para rever!";
+  else msg = "Está na hora de maratonar mais alguns doramas!";
+
+  scBody.innerHTML = `
+    <div class="result">
+      <div class="result-kicker">Fim da partida</div>
+      <div class="result-emoji">🎬</div>
+      <h2 class="result-title">De qual dorama é essa cena?</h2>
+      <p class="final-msg">${msg}</p>
+
+      <div class="final-pct">${pct}%</div>
+      <div class="final-msg" style="margin-top:6px">aproveitamento</div>
+
+      <div class="final-stats">
+        <div class="final-stat"><div class="num">${sc.score}</div><div class="lbl">Pontos</div></div>
+        <div class="final-stat"><div class="num">${sc.correct}</div><div class="lbl">Acertos</div></div>
+        <div class="final-stat"><div class="num">${sc.wrong}</div><div class="lbl">Erros</div></div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-primary" onclick="startSceneGame()">Jogar novamente ↻</button>
+        <button class="btn btn-ghost" onclick="showView('hub')">Voltar ao Play Universe</button>
+        <button class="btn btn-ghost" onclick="shareScene(${sc.correct}, ${sc.answered})">Compartilhar ↗</button>
+      </div>
+    </div>`;
+
+  scCard.style.animation = 'none'; void scCard.offsetWidth; scCard.style.animation = 'fadeUp .5s ease both';
+  scCard.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+/* ============================================================
+   COMPARTILHAMENTO
+   ============================================================ */
+function shareGeneric(text){
+  const url = location.href;
+  if(navigator.share){
+    navigator.share({ title:'Play Universe — KDrama Universe', text, url }).catch(()=>{});
+  } else {
+    copyToClipboard(`${text} ${url}`, 'Copiado! ✓');
+  }
+}
+function shareScene(correct, total){
+  const text = `Fiz o desafio "De qual dorama é essa cena?" no KDrama Universe e acertei ${correct} de ${total} perguntas! Será que você consegue superar minha pontuação?`;
+  const url = location.href;
+  if(navigator.share){
+    navigator.share({ title:'De qual dorama é essa cena?', text, url }).catch(()=>{});
+  } else {
+    copyToClipboard(`${text} ${url}`, 'Copiado! ✓');
+  }
+}
+function copyToClipboard(text, okMsg){
+  const done = () => toast(okMsg || 'Copiado!');
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else fallbackCopy(text, done);
+}
+function fallbackCopy(text, done){
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(); } catch(e){}
+  document.body.removeChild(ta);
+}
+let toastTimer;
+function toast(msg){
+  let t = document.getElementById('toast');
+  if(!t){
+    t = document.createElement('div'); t.id = 'toast';
+    t.style.cssText = 'position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--gold);color:#0a0a0c;font-family:DM Sans,sans-serif;font-weight:600;font-size:.85rem;padding:10px 20px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:99999;opacity:0;transition:opacity .25s';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg; t.style.opacity = '1';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.style.opacity = '0'; }, 1800);
+}
+
+/* HELPERS */
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function escapeAttr(s){ return escapeHtml(s); }
+</script>
 
 <!-- RÁDIO K-DRAMA - RODAPÉ -->
 <div id="radio-footer">
