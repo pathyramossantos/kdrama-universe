@@ -894,6 +894,49 @@ select.filter-select:focus{border-color:var(--gold-dim)}
 .sidebar-ranking-title{font-size:.82rem;color:var(--text);flex:1;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sidebar-ranking-nota{font-family:'Playfair Display',serif;font-size:.9rem;font-weight:700;color:var(--gold)}
 
+/* ── BLOG EDITORIAL (central de conteúdo) ─────────────────── */
+.blog-featured{max-width:1100px;margin:0 auto;padding:32px clamp(16px,4vw,48px) 0}
+.blog-featured-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--surface);border:1px solid var(--border);border-radius:var(--card-r);overflow:hidden;cursor:pointer;transition:transform .3s cubic-bezier(.34,1.2,.64,1),box-shadow .3s,border-color .3s;position:relative}
+.blog-featured-card:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,.45);border-color:var(--gold-dim)}
+.blog-featured-media{position:relative;min-height:340px;background:var(--bg3);overflow:hidden}
+.blog-featured-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.blog-featured-card:hover .blog-featured-media img{transform:scale(1.04)}
+.blog-featured-media-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif KR',serif;font-size:4rem;color:var(--gold-dim);background:linear-gradient(135deg,var(--bg3),var(--surface2))}
+.blog-featured-body{padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:14px;justify-content:center;min-width:0}
+.blog-featured-eyebrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.blog-featured-flag{font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.blog-featured-title{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:700;line-height:1.2;color:var(--text)}
+.blog-featured-excerpt{font-size:.9rem;line-height:1.7;color:var(--text2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.blog-featured-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.74rem;color:var(--text3)}
+.blog-featured-meta .dot{color:var(--gold-dim)}
+.blog-featured-cta{margin-top:6px;display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;color:var(--gold);letter-spacing:.05em;transition:gap .2s}
+.blog-featured-card:hover .blog-featured-cta{gap:12px}
+.blog-featured-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:240px;border:1px dashed var(--border);border-radius:var(--card-r);background:var(--surface);color:var(--text3);text-align:center;padding:30px;font-size:.88rem}
+.blog-featured-empty .kr{font-family:'Noto Serif KR',serif;font-size:2.4rem;color:var(--gold-dim)}
+@media(max-width:820px){.blog-featured-card{grid-template-columns:1fr}.blog-featured-media{min-height:220px}}
+.blog-toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;align-items:center}
+.blog-order{font-size:.78rem;padding:10px 12px;border-radius:10px;width:auto;max-width:190px;flex-shrink:0}
+#blog-list.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px;padding:0;max-width:none;margin:0}
+.blog-grid .blog-card{flex-direction:column;animation:fadeUp .4s ease both}
+.blog-grid .blog-card-thumb{width:100%;height:auto;aspect-ratio:16/10}
+.blog-grid .blog-card-thumb-placeholder{min-height:0;height:100%}
+.blog-grid .blog-card-body{padding:18px 18px 20px;gap:8px}
+.blog-grid .blog-card-title{font-size:1.05rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.blog-card-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.blog-card-kicker{font-size:.7rem;color:var(--gold);letter-spacing:.15em;opacity:.75;text-transform:uppercase}
+.blog-card-author{font-size:.72rem;color:var(--text3)}
+.blog-card-footer{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.blog-card-tags{display:flex;gap:6px;flex-wrap:wrap}
+.blog-type-noticia{background:rgba(167,139,250,.12);color:#a78bfa;border:1px solid rgba(167,139,250,.35)}
+.blog-load-more-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:28px}
+.blog-load-more-count{font-size:.74rem;color:var(--text3);letter-spacing:.04em}
+.blog-more-btn{padding:11px 24px;border-radius:10px;background:var(--surface);border:1px solid var(--gold-dim);color:var(--gold);font-size:.82rem;font-weight:600;cursor:pointer;transition:var(--transition)}
+.blog-more-btn:hover{background:var(--gold-glow)}
+.blog-tab-count{font-size:.66rem;opacity:.65;margin-left:6px;font-weight:700}
+.post-source-box{margin-top:24px;padding:14px 16px;border:1px dashed var(--border);border-radius:10px;font-size:.78rem;color:var(--text2);display:flex;flex-direction:column;gap:4px}
+.post-source-box a{color:var(--gold)}
+@media(max-width:480px){#blog-list.blog-grid{grid-template-columns:1fr}}
+
 
 /* OST Player */
 #ost-player{position:fixed;bottom:24px;right:24px;width:320px;z-index:300;background:var(--bg2);border:1px solid var(--gold-dim);border-radius:16px;transform:translateY(calc(100% + 40px));transition:transform .35s cubic-bezier(.34,1.2,.64,1);box-shadow:0 8px 40px rgba(0,0,0,.7)}
@@ -1378,7 +1421,7 @@ select.filter-select:focus{border-color:var(--gold-dim)}
         <div class="home-carousel-block">
           <div class="home-section-header">
             <div class="home-section-title">Resenhas</div>
-            <button class="carousel-nav-btn" onclick="navigate('blog')">Ver tudo ↗</button>
+            <button class="carousel-nav-btn" onclick="abrirBlogFiltrado('Resenha')">Ver tudo ↗</button>
           </div>
           <div class="home-carousel-wrap">
             <button class="carousel-arrow carousel-arrow-left" onclick="carouselScroll('carousel-resenhas',-1)">‹</button>
@@ -1417,7 +1460,7 @@ select.filter-select:focus{border-color:var(--gold-dim)}
         <div class="home-carousel-block">
           <div class="home-section-header">
             <div class="home-section-title">Notícias</div>
-            <button class="carousel-nav-btn" onclick="navigate('blog')">Ver tudo ↗</button>
+            <button class="carousel-nav-btn" onclick="abrirBlogFiltrado('Notícias')">Ver tudo ↗</button>
           </div>
           <div class="home-carousel-wrap">
             <button class="carousel-arrow carousel-arrow-left" onclick="carouselScroll('carousel-noticias',-1)">‹</button>
@@ -1430,7 +1473,7 @@ select.filter-select:focus{border-color:var(--gold-dim)}
         <div class="home-carousel-block">
           <div class="home-section-header">
             <div class="home-section-title">Posts da comunidade</div>
-            <button class="carousel-nav-btn" onclick="navigate('blog')">Ver tudo ↗</button>
+            <button class="carousel-nav-btn" onclick="abrirBlogFiltrado('Post livre')">Ver tudo ↗</button>
           </div>
           <div class="home-carousel-wrap">
             <button class="carousel-arrow carousel-arrow-left" onclick="carouselScroll('carousel-posts',-1)">‹</button>
@@ -1556,30 +1599,34 @@ select.filter-select:focus{border-color:var(--gold-dim)}
     <div class="blog-header">
       <div class="blog-header-inner">
         <div>
-          <div class="blog-title-kr">블로그 · 리뷰</div>
+          <div class="blog-title-kr">블로그 · 리뷰 · 뉴스</div>
           <h2 class="page-heading">Blog <em>&amp;</em> Resenhas</h2>
-          <p class="page-sub">Opiniões, rankings e análises sem papas na língua · <span id="stat-total-blog" style="color:var(--gold);font-weight:600">—</span> posts publicados</p>
+          <p class="page-sub">Histórias, opiniões e novidades do universo K-Drama · <span id="stat-total-blog" style="color:var(--gold);font-weight:600">—</span> publicações</p>
         </div>
         <button class="btn-gold" onclick="openBlogForm()" style="align-self:flex-end">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
           Novo Post
         </button>
       </div>
-      <div class="blog-type-tabs">
-        <button class="blog-tab active" data-btype="" onclick="setBlogFilter(this)">Todos</button>
-        <button class="blog-tab" data-btype="Resenha" onclick="setBlogFilter(this)">Resenhas</button>
-        <button class="blog-tab" data-btype="Post livre" onclick="setBlogFilter(this)">Posts Livres</button>
-        <button class="blog-tab" data-btype="Notícias" onclick="setBlogFilter(this)">Notícias</button>
+      <div class="blog-type-tabs" id="blog-type-tabs">
+        <button class="blog-tab active" data-btype="" data-label="Todas" onclick="setBlogFilter(this)">Todas</button>
+        <button class="blog-tab" data-btype="Notícias" data-label="Notícias" onclick="setBlogFilter(this)">Notícias</button>
+        <button class="blog-tab" data-btype="Resenha" data-label="Resenhas" onclick="setBlogFilter(this)">Resenhas</button>
+        <button class="blog-tab" data-btype="Post livre" data-label="Posts Livres" onclick="setBlogFilter(this)">Posts Livres</button>
       </div>
     </div>
+
+    <!-- DESTAQUE EDITORIAL -->
+    <section class="blog-featured" id="blog-destaque" aria-live="polite"></section>
+
     <div class="blog-layout">
       <div>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;align-items:center">
+        <div class="blog-toolbar">
           <div class="blog-search-wrap" style="flex:1;min-width:200px;margin-bottom:0">
             <span class="blog-search-icon">🔍</span>
-            <input class="blog-search-input" id="blog-search" placeholder="Buscar posts…" oninput="filtrarBlogPorBusca(this.value)">
+            <input class="blog-search-input" id="blog-search" placeholder="Buscar por título, tags ou conteúdo…" oninput="filtrarBlogPorBusca(this.value)">
           </div>
-          <select id="blog-order" class="fs" style="font-size:.78rem;padding:10px 12px;border-radius:10px;width:auto;max-width:180px;flex-shrink:0" onchange="filterBlog()">
+          <select id="blog-order" class="fs blog-order" onchange="blogResetPagina()">
             <option value="data_desc">Mais recente</option>
             <option value="data_asc">Mais antigo</option>
             <option value="titulo_asc">A → Z</option>
@@ -1589,6 +1636,7 @@ select.filter-select:focus{border-color:var(--gold-dim)}
           </select>
         </div>
         <div id="blog-list"></div>
+        <div id="blog-load-more" class="blog-load-more-wrap"></div>
       </div>
       <aside class="blog-sidebar" id="blog-sidebar">
         <div class="sidebar-card" id="sidebar-ranking-card">
@@ -6999,6 +7047,7 @@ let allPosts = [];
 let currentPost = null;
 let bfEditId = null;
 let blogFilter = '';
+let blogVisible = 9;
 let bfPreviewOpen = false;
 
 // navigate já unificado na função principal
@@ -7020,6 +7069,7 @@ async function renderBlog() {
       // Desempate: data de criação do registro no Airtable (mais novo primeiro)
       return new Date(b.createdTime || 0) - new Date(a.createdTime || 0);
     });
+    updateBlogTabCounts();
     filterBlog();
     renderBlogSidebar();
   } catch(e) {
@@ -7031,6 +7081,24 @@ function setBlogFilter(btn) {
   document.querySelectorAll('.blog-tab').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   blogFilter = btn.dataset.btype || '';
+  blogVisible = 9;
+  filterBlog();
+}
+
+// Abre o Blog já com um filtro de categoria (usado pelos "Ver tudo" da home)
+function abrirBlogFiltrado(tipo) {
+  blogFilter = tipo || '';
+  blogVisible = 9;
+  navigate('blog');
+}
+
+function blogResetPagina() {
+  blogVisible = 9;
+  filterBlog();
+}
+
+function blogCarregarMais() {
+  blogVisible += 9;
   filterBlog();
 }
 
@@ -7123,7 +7191,7 @@ async function renderPost(id) {
       '</div>'
     ) : '';
     content.innerHTML = '<div class="post-layout">' + sidebarHTML + '<div class="post-main">' + `
-      <span class="post-type-badge blog-type-badge blog-type-${tipo === 'Resenha' ? 'resenha' : 'post'}">${tipo}</span>
+      <span class="post-type-badge blog-type-badge blog-type-${blogTypeClass(tipo)}">${tipo}</span>
       ${f['Kicker'] ? `<div class="post-kicker">${f['Kicker']}</div>` : ''}
       <h1 class="post-h1">${f['Título'] || 'Sem título'}</h1>
       <div class="post-meta">
@@ -7134,6 +7202,13 @@ async function renderPost(id) {
       </div>
       <div class="post-body">${renderPostBody(f['Conteúdo'] || '')}</div>
       ${tags.length ? `<div class="post-tags">${tags.map(t => `<span class="post-tag" style="cursor:pointer" onclick="navigate('blog');setTimeout(()=>{_blogTagFilter='${t}';filterBlog()},400)">${t}</span>`).join('')}</div>` : ''}
+      ${tipo === 'Notícias' ? (() => {
+        // Fonte e link original ainda não existem na tabela blog; quando existirem, serão exibidos aqui.
+        const fonte = f['Fonte'] || '';
+        const linkOriginal = f['Link Original'] || f['URL Original'] || '';
+        if (!fonte && !linkOriginal) return '';
+        return `<div class="post-source-box"><span>Fonte original</span>${fonte ? `<strong>${blogEsc(fonte)}</strong>` : ''}${linkOriginal ? `<a href="${blogEsc(linkOriginal)}" target="_blank" rel="noopener noreferrer">Ver publicação original ↗</a>` : ''}</div>`;
+      })() : ''}
       <div id="post-comments-placeholder"></div>
     ` + '</div></div>';
 
@@ -8207,11 +8282,13 @@ let _blogTagFilter = '';
 
 function filtrarBlogPorBusca(q) {
   blogSearchQuery = q.toLowerCase();
+  blogVisible = 9;
   filterBlog();
 }
 
 function setSidebarTag(tag) {
   _blogTagFilter = _blogTagFilter.toLowerCase() === tag.toLowerCase() ? '' : tag;
+  blogVisible = 9;
   // Atualizar visual das tags no sidebar
   document.querySelectorAll('.sidebar-tag').forEach(b => {
     b.classList.toggle('active', b.textContent.trim().startsWith(tag) && _blogTagFilter);
@@ -8222,6 +8299,7 @@ function setSidebarTag(tag) {
 function filtrarPorExperiencia(exp) {
   blogExpFilter = blogExpFilter === exp ? '' : exp;
   blogFilter = '';
+  blogVisible = 9;
   document.querySelectorAll('.blog-tab').forEach(b => b.classList.toggle('active', (b.dataset.btype||'') === ''));
   filterBlog();
 }
@@ -8229,6 +8307,79 @@ function filtrarPorExperiencia(exp) {
 function parseTags(raw) {
   if (Array.isArray(raw)) return raw.map(t => String(t).trim()).filter(Boolean);
   return String(raw || '').split(/[,;]/).map(t => t.trim()).filter(Boolean);
+}
+
+function blogTypeClass(tipo) {
+  if (tipo === 'Resenha') return 'resenha';
+  if (tipo === 'Notícias') return 'noticia';
+  return 'post';
+}
+
+function blogEsc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function blogExcerpt(f, max = 150) {
+  const base = (f['Kicker'] ? f['Kicker'] + ' ' : '') + (f['Conteúdo'] || '');
+  const txt = base
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[#>*_`~]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return txt.length > max ? txt.slice(0, max).replace(/\s+\S*$/, '') + '…' : txt;
+}
+
+function syncBlogTabs() {
+  document.querySelectorAll('.blog-tab').forEach(b => b.classList.toggle('active', (b.dataset.btype || '') === blogFilter));
+}
+
+function updateBlogTabCounts() {
+  const counts = { '': allPosts.length };
+  allPosts.forEach(p => { const t = p.fields['Tipo'] || ''; counts[t] = (counts[t] || 0) + 1; });
+  document.querySelectorAll('.blog-tab').forEach(b => {
+    const t = b.dataset.btype || '';
+    const label = b.dataset.label || b.textContent.replace(/\d+$/, '').trim();
+    b.innerHTML = label + '<span class="blog-tab-count">' + (counts[t] || 0) + '</span>';
+  });
+}
+
+function renderBlogDestaque(posts) {
+  const el = document.getElementById('blog-destaque');
+  if (!el) return;
+  const p = posts[0];
+  if (!p) {
+    el.innerHTML = '<div class="blog-featured-empty"><div class="kr">韓</div><div>Nenhuma publicação para destacar ainda.</div></div>';
+    return;
+  }
+  const f = p.fields;
+  const tipo = f['Tipo'] || 'Post';
+  const capa = Array.isArray(f['Capa']) ? (f['Capa'][0]?.url || '') : (f['Capa'] || '');
+  const data = formatarDataBlog(f['Data']);
+  const resumo = blogExcerpt(f, 180);
+  el.innerHTML = '<article class="blog-featured-card" onclick="navigate(\'post\',\'' + p.id + '\')">' +
+    '<div class="blog-featured-media">' +
+      (capa ? '<img src="' + capa + '" alt="' + blogEsc(f['Título']) + '" loading="lazy" onerror="this.style.display=\'none\'">' : '<div class="blog-featured-media-ph">韓</div>') +
+    '</div>' +
+    '<div class="blog-featured-body">' +
+      '<div class="blog-featured-eyebrow"><span class="blog-type-badge blog-type-' + blogTypeClass(tipo) + '">' + blogEsc(tipo) + '</span><span class="blog-featured-flag">Destaque</span></div>' +
+      '<h3 class="blog-featured-title">' + blogEsc(f['Título'] || 'Sem título') + '</h3>' +
+      (resumo ? '<p class="blog-featured-excerpt">' + blogEsc(resumo) + '</p>' : '') +
+      '<div class="blog-featured-meta">' +
+        (data ? '<span>' + data + '</span>' : '') +
+        (f['Autor'] ? '<span class="dot">·</span><span>por ' + blogEsc(f['Autor']) + '</span>' : '') +
+      '</div>' +
+      '<span class="blog-featured-cta">Ler publicação <span aria-hidden="true">→</span></span>' +
+    '</div>' +
+  '</article>';
+}
+
+function renderBlogLoadMore(shown, total) {
+  const el = document.getElementById('blog-load-more');
+  if (!el) return;
+  if (!total) { el.innerHTML = ''; return; }
+  el.innerHTML = '<div class="blog-load-more-count">Mostrando ' + shown + ' de ' + total + ' publicações</div>' +
+    (shown < total ? '<button class="blog-more-btn" onclick="blogCarregarMais()">Carregar mais publicações</button>' : '');
 }
 
 function filterBlog() {
@@ -8247,15 +8398,20 @@ function filterBlog() {
       const titulo = (p.fields['Título'] || '').toLowerCase();
       const tags = parseTags(p.fields['Tags']).join(' ').toLowerCase();
       const conteudo = (p.fields['Conteúdo'] || '').toLowerCase();
-      return titulo.includes(blogSearchQuery) || tags.includes(blogSearchQuery) || conteudo.includes(blogSearchQuery);
+      const kicker = (p.fields['Kicker'] || '').toLowerCase();
+      const autor = (p.fields['Autor'] || '').toLowerCase();
+      return titulo.includes(blogSearchQuery) || tags.includes(blogSearchQuery) || conteudo.includes(blogSearchQuery) || kicker.includes(blogSearchQuery) || autor.includes(blogSearchQuery);
     });
   }
   // Ordenação
   const ordem = document.getElementById('blog-order')?.value || 'data_desc';
+  const parseData = d => d ? new Date(d).getTime() : 0;
   filtered.sort((a, b) => {
-    const parseData = d => d ? new Date(d).getTime() : 0;
-    if (ordem === 'data_desc') return parseData(b.fields['Data']) - parseData(a.fields['Data']);
-    if (ordem === 'data_asc')  return parseData(a.fields['Data']) - parseData(b.fields['Data']);
+    if (ordem === 'data_desc' || ordem === 'data_asc') {
+      const diff = parseData(b.fields['Data']) - parseData(a.fields['Data']);
+      if (diff !== 0) return ordem === 'data_desc' ? diff : -diff;
+      return new Date(b.createdTime || 0) - new Date(a.createdTime || 0);
+    }
     if (ordem === 'titulo_asc')  return (a.fields['Título']||'').localeCompare(b.fields['Título']||'', 'pt-BR', {sensitivity:'base'});
     if (ordem === 'titulo_desc') return (b.fields['Título']||'').localeCompare(a.fields['Título']||'', 'pt-BR', {sensitivity:'base'});
     if (ordem === 'nota_desc') return (parseFloat(b.fields['Nota'])||0) - (parseFloat(a.fields['Nota'])||0);
@@ -8263,38 +8419,45 @@ function filterBlog() {
     return 0;
   });
 
+  syncBlogTabs();
+  renderBlogDestaque(filtered);
+
   if (!filtered.length) {
+    list.className = '';
     list.innerHTML = `<div class="empty-state"><div class="icon">🔍</div><p>Nenhum post encontrado.</p></div>`;
+    renderBlogLoadMore(0, 0);
     renderBlogSidebar();
     return;
   }
-  list.innerHTML = filtered.map((p, i) => {
+  const visiveis = filtered.slice(0, blogVisible);
+  list.className = 'blog-grid';
+  list.innerHTML = visiveis.map((p, i) => {
     const f = p.fields;
     const tipo = f['Tipo'] || 'Post';
     const date = f['Data'] ? new Date(f['Data']).toLocaleDateString('pt-BR', {day:'numeric',month:'long',year:'numeric'}) : '';
     const tags = parseTags(f['Tags']);
-    const excerpt = '';
+    const resumo = blogExcerpt(f);
     const capaUrl = Array.isArray(f['Capa']) ? f['Capa'][0]?.url : f['Capa'];
-    return `<div class="blog-card" onclick="navigate('post','${p.id}')" oncontextmenu="cardContextMenu(event,'post','${p.id}')" style="animation-delay:${i * .05}s">
-      <div class="blog-card-thumb">${capaUrl ? `<img src="${capaUrl}" loading="lazy">` : `<div class="blog-card-thumb-placeholder">韓</div>`}</div>
+    return `<div class="blog-card" onclick="navigate('post','${p.id}')" oncontextmenu="cardContextMenu(event,'post','${p.id}')" style="animation-delay:${Math.min(i, 9) * .05}s">
+      <div class="blog-card-thumb">${capaUrl ? `<img src="${capaUrl}" alt="${blogEsc(f['Título'])}" loading="lazy">` : `<div class="blog-card-thumb-placeholder">韓</div>`}</div>
       <div class="blog-card-body">
-        <div style="display:flex;align-items:center;gap:8px">
-          <span class="blog-type-badge blog-type-${tipo === 'Resenha' ? 'resenha' : 'post'}">${tipo}</span>
+        <div class="blog-card-meta">
+          <span class="blog-type-badge blog-type-${blogTypeClass(tipo)}">${blogEsc(tipo)}</span>
           ${date ? `<span class="blog-card-date">${date}</span>` : ''}
         </div>
-        ${f['Kicker'] ? `<div style="font-size:.7rem;color:var(--gold);letter-spacing:.15em;opacity:.7">${f['Kicker']}</div>` : ''}
-        <div class="blog-card-title">${f['Título'] || 'Sem título'}</div>
-        ${f['Autor'] ? `<div style="font-size:.75rem;color:var(--text3);margin-bottom:4px">Escrito por <span style="color:var(--gold)">${f['Autor']}</span></div>` : ''}
-        <div style="margin-top:auto;padding-top:8px;display:flex;flex-direction:column;gap:6px">
-          ${f['Experiência'] ? expBadge(f['Experiência']) : ''}
-          <div style="display:flex;align-items:center;justify-content:space-between">
-            <div style="display:flex;gap:6px;flex-wrap:wrap">${tags.slice(0, 4).map(t => `<span class="blog-card-tag" style="cursor:pointer" onclick="event.stopPropagation();setSidebarTag('${t}')">${t}</span>`).join('')}</div>
-            ${f['Nota'] ? `<div class="blog-card-nota">${parseFloat(f['Nota']).toFixed(1)}<span style="font-size:.8rem;color:var(--text3)">/10</span></div>` : ''}
-          </div>
+        ${f['Kicker'] ? `<div class="blog-card-kicker">${blogEsc(f['Kicker'])}</div>` : ''}
+        <div class="blog-card-title">${blogEsc(f['Título'] || 'Sem título')}</div>
+        ${resumo ? `<div class="blog-card-excerpt">${blogEsc(resumo)}</div>` : ''}
+        ${f['Autor'] ? `<div class="blog-card-author">Escrito por <span style="color:var(--gold)">${blogEsc(f['Autor'])}</span></div>` : ''}
+        ${f['Experiência'] ? expBadge(f['Experiência']) : ''}
+        <div class="blog-card-footer">
+          <div class="blog-card-tags">${tags.slice(0, 3).map(t => `<span class="blog-card-tag" data-tag="${blogEsc(t)}" onclick="event.stopPropagation();setSidebarTag(this.dataset.tag)">${blogEsc(t)}</span>`).join('')}</div>
+          ${f['Nota'] ? `<div class="blog-card-nota">${parseFloat(f['Nota']).toFixed(1)}<span style="font-size:.8rem;color:var(--text3)">/10</span></div>` : ''}
         </div>
       </div>
     </div>`;
   }).join('');
+  renderBlogLoadMore(visiveis.length, filtered.length);
   renderBlogSidebar();
 }
 
